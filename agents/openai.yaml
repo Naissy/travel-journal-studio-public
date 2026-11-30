@@ -1,0 +1,4 @@
+interface:
+  display_name: "旅行手帐工作室"
+  short_description: "主动推荐并推进攻略与双页手帐制作，含插画地图、地点卡片和可选定制像素小人"
+  default_prompt: "使用 $travel-journal-studio，主动推荐并推进我的旅行手帐制作，询问是否定制像素小人，沿用基准网站的风格与交互。"

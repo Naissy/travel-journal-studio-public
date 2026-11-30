@@ -1,0 +1,939 @@
+/* Colourful dot-grid travel journal. Loaded after the functional feature styles. */
+html.dotted-journal {
+  --journal-ink:#593b2b; --journal-muted:#785b47; --journal-paper:#fffaf0;
+  --journal-green:#96bc75; --journal-blue:#88bfd0; --journal-coral:#f0a294;
+  --journal-yellow:#f9ce65; --journal-lilac:#b5a0d8;
+  --px-ink:var(--journal-ink); --px-sub:var(--journal-muted); --px-paper:var(--journal-paper);
+  --px-line:#8e6c50; --px-accent:#446d37; --px-shadow:#bd9876;
+}
+.dotted-journal body {
+  color:var(--journal-ink); background-color:#e9cda6;
+  background-image:repeating-linear-gradient(90deg,#8e603310 0 2px,transparent 2px 9px,#fff5d31a 9px 12px,transparent 12px 20px);
+}
+.dotted-journal :is(button,input,select,textarea,a,summary):focus-visible {outline:3px solid #9b3f42;outline-offset:4px}
+.dotted-journal :is(button,input,select,textarea){accent-color:#4b7739}
+.dotted-journal .journal-appbar{background:#fff6df;border-bottom:2px solid var(--journal-ink);box-shadow:0 4px 0 #bc946f42;backdrop-filter:none}
+.dotted-journal .journal-brand{color:var(--journal-ink);font-weight:600}
+.dotted-journal .journal-brand>.px-icon{color:#bb653c}
+.dotted-journal .journal-brand small{color:#74523a;letter-spacing:.12em}
+.dotted-journal .appbar-actions button,.dotted-journal .appbar-actions button:last-child{background:var(--journal-yellow);color:var(--journal-ink);border:2px solid var(--journal-ink);box-shadow:2px 3px 0 #b58c64;border-radius:9px;min-height:44px;font-size:14px;transform:rotate(1deg)}
+.dotted-journal .journal-day-mode main{margin-top:86px}
+.dotted-journal .journal-day-mode .pixel-page{border:3px solid var(--journal-ink);border-radius:17px 21px 16px 13px;box-shadow:5px 6px 0 #fff5df,8px 9px 0 #9b7554,10px 12px 0 #c7a080;height:calc(100dvh - 190px - env(safe-area-inset-bottom));background:var(--journal-paper)}
+.dotted-journal .pixel-page:before{width:0;left:17px;top:0;bottom:0;background:none;border-left:2px dashed #f1aca1;opacity:1;z-index:3}
+.dotted-journal .pixel-page:after{display:none}
+.dotted-journal .pixel-page-scroll{background-color:var(--journal-paper);background-image:radial-gradient(#d2b99b 1px,transparent 1px);background-size:18px 18px;scrollbar-color:#b4936f #f5e9d2;scrollbar-width:thin;scroll-padding-top:76px}
+.dotted-journal .pixel-main-grid{padding:26px 30px 30px 37px;gap:30px 32px;align-items:start}
+.dotted-journal .pixel-intro{min-width:0}
+.dotted-journal .crew-ribbon{border-bottom:1px dashed #ac8b6d;color:var(--journal-ink);padding-bottom:13px;font-size:12px}
+.dotted-journal .crew-ribbon small{font-size:10px;color:var(--journal-muted)}
+.dotted-journal .crew-ribbon>b{background:#f7dd9b;border:1.5px solid var(--journal-ink);border-radius:7px;padding:7px 9px;font-size:12px}
+.dotted-journal .crew-dots i{border:1.5px solid var(--journal-ink);width:28px;height:28px;color:var(--journal-ink);font-weight:600}
+.dotted-journal .rose{--person-tint:#f0a294}.dotted-journal .sage{--person-tint:#a4c980}.dotted-journal .peach{--person-tint:#f7c273}.dotted-journal .blue{--person-tint:#8fbfce}
+.dotted-journal .pixel-day-heading{position:relative;margin-top:22px;min-height:104px;padding:0 35px 12px 0;gap:17px;align-items:center}
+.dotted-journal .pixel-day-heading>div:nth-child(2){min-width:0}
+.dotted-journal .pixel-day-heading h2{font-size:30px;line-height:1.45;color:var(--journal-ink);font-weight:600;margin:7px 0;letter-spacing:.02em}
+.dotted-journal .pixel-day-heading p{font-size:11px;font-weight:600;line-height:1.6;color:#805536}
+.dotted-journal .pixel-day-heading>div:nth-child(2)>span{font-size:12px;color:var(--journal-muted);line-height:1.7}
+.dotted-journal .pixel-date{flex-shrink:0;width:62px;min-width:62px;border:2px solid var(--journal-ink);border-radius:7px;background:#fff6d9;color:var(--journal-ink);box-shadow:3px 3px 0 #c9a77f;transform:rotate(-4deg);padding:7px 4px}
+.dotted-journal .pixel-date:before{background:#efaf6fbb;border:1px solid #c5864a;width:35px;height:12px;left:12px;top:-8px}
+.dotted-journal .pixel-date>span{font:700 10px/1.6 -apple-system,sans-serif;letter-spacing:.14em}
+.dotted-journal .pixel-date>b{font:600 48px/1.05 var(--script)}
+.dotted-journal .pixel-date small{font-size:9px;color:#815a3e}
+.dotted-journal .pixel-turn{position:relative;top:auto;right:auto;display:none}
+.journal-star-sticker{position:absolute;right:0;top:13px;font-size:33px;transform:rotate(12deg);filter:drop-shadow(2px 3px 0 #8e674766);pointer-events:none}
+.dotted-journal .warm-collage{margin-top:6px}
+.dotted-journal .warm-collage:before{background:#a9c78890}
+.dotted-journal .warm-collage figure{border:2px solid var(--journal-ink);border-radius:4px;box-shadow:3px 4px 0 #bf9b74}
+.dotted-journal .warm-collage figure:nth-child(3){border:2px dashed #8d5e40;outline:3px solid #fffaf0;box-shadow:2px 3px 0 #c69b79}
+.dotted-journal .warm-collage img{filter:saturate(1.07)}
+.dotted-journal .warm-collage i{background:#f3be67d9;border:1px solid #af7d4480}
+.dotted-journal .warm-collage figure:nth-child(2) i{background:repeating-linear-gradient(90deg,#7fabcdd6 0 5px,#b5d5e9d6 5px 10px)}
+.dotted-journal .warm-collage figure:nth-child(3) i{background:#e9948dce;border-color:#b36962}
+.dotted-journal .warm-collage figcaption{color:var(--journal-ink);font-weight:600}
+.dotted-journal .warm-collage figcaption small{color:#805d40}
+.dotted-journal .collage-postmark{color:#a6503a;border-color:#a6503a;background:#fff5dbd9}
+.dotted-journal .collage-memo{color:#8b4c35}
+.dotted-journal .collage-flower{color:#d38c28}
+/* Preserve the daily Polaroid collage from the approved scrapbook reference. */
+html.practical-journal .warm-collage{width:calc(100% - 10px);max-width:420px;margin:18px auto 6px}
+html.practical-journal .warm-collage figure:focus-within{z-index:5}
+html.practical-journal .warm-collage figcaption,html.practical-journal .warm-collage figcaption small{text-overflow:ellipsis}
+html.practical-journal .warm-collage .collage-postmark,html.practical-journal .warm-collage .collage-flower{pointer-events:none}
+.dotted-journal .pixel-day-note{background:#ffe19a;border:2px solid var(--journal-ink);border-radius:3px 13px 5px 12px;box-shadow:3px 4px 0 #cfab78;color:var(--journal-ink);padding:14px 17px;font:16px/1.8 var(--hand);margin:23px 2px 0}
+.dotted-journal .pixel-day-note:before{background:#a1be7bd9;border:1px solid #6f8b55}
+.dotted-journal .family-note{padding:21px 4px 0;gap:10px}
+.dotted-journal .family-note b{color:#783f30;font:600 19px/1.6 var(--hand)}
+.dotted-journal .family-note p{font-size:14px;line-height:1.9;color:#694e3d}
+.dotted-journal .family-note>.px-icon,.dotted-journal .family-note>span{color:#ba6356}
+.journal-weather-fold{border:2px solid var(--journal-ink);border-radius:11px;background:#e7f0e9;box-shadow:3px 4px 0 #b7b18b;margin:18px 0 0;overflow:hidden;color:var(--journal-ink)}
+.journal-weather-fold>summary{display:flex;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;list-style:none;min-height:64px;background:#bdd7dc}
+.journal-weather-fold>summary::-webkit-details-marker{display:none}
+.journal-weather-fold>summary>span:first-child{font-size:27px}
+.journal-weather-fold>summary>span:nth-child(2){flex:1;min-width:0}
+.journal-weather-fold>summary b{font:600 18px/1.5 var(--hand);display:block;color:#3d5154}
+.journal-weather-fold>summary small{font:12px/1.7 -apple-system,sans-serif;display:block;color:#435d60}
+.journal-weather-fold>summary i{font-style:normal;font-size:22px}.journal-weather-fold[open]>summary i{transform:rotate(45deg)}
+.dotted-journal .journal-weather-fold .weather-paper{border:0;box-shadow:none;margin:0;border-radius:0;background:#f5f9ed;padding:18px}
+.dotted-journal .journal-weather-fold .weather-paper:before{display:none}
+.dotted-journal .weather-heading>span{color:#436166}
+.dotted-journal .weather-paper :is(p,small,summary){font-size:13px;line-height:1.8;color:#405e57}
+.dotted-journal .weather-paper :is(button,a){color:#334f4c}
+.dotted-journal .weather-paper button{min-height:44px;border:1.5px solid #537a70;background:#fffaf0;font-size:12px}
+.dotted-journal .weather-places button[aria-pressed=true]{background:#91ba99;color:#223e32;border-color:#375c43}
+.dotted-journal .weather-status{background:#ffe398;color:#634824;border:1px dashed #855e36;font-size:11px}
+.dotted-journal .weather-season{background:#fff2cb;border:1px dashed #936f44}
+.dotted-journal .weather-season b,.dotted-journal .weather-season span{font-size:13px;color:#60502d}
+.dotted-journal .weather-season a{font-size:11px}
+.dotted-journal .weather-outfit>b{font-size:19px;color:#3a6538}
+.dotted-journal .weather-outfit small{background:#eef0d0}
+.dotted-journal .pixel-section-nav{gap:8px}
+.dotted-journal .pixel-section-nav button{background:var(--journal-blue);border:2px solid var(--journal-ink);border-radius:8px 8px 3px 3px;box-shadow:2px 3px 0 #bb976f;font:600 16px/1.4 var(--hand);color:var(--journal-ink);padding:10px 5px;min-height:46px}
+.dotted-journal .pixel-section-nav button:nth-child(2){background:var(--journal-yellow)}
+.dotted-journal .pixel-section-nav button:nth-child(3){background:var(--journal-coral)}
+.dotted-journal .pixel-section-nav button:nth-child(4){background:var(--journal-green)}
+.dotted-journal .pixel-section-nav .px-icon{width:18px;height:18px}
+.dotted-journal .pixel-section-title{align-items:center;gap:12px;margin-bottom:15px}
+.dotted-journal .pixel-section-title h3{font:600 27px/1.4 var(--hand);color:var(--journal-ink);margin:0}
+.dotted-journal .pixel-section-title>span{font-size:12px;color:#70503a}
+.dotted-journal .pixel-section-title>button{min-height:44px;padding:9px 11px;background:#fff8e6;border:1.5px solid var(--journal-ink);border-radius:7px;color:var(--journal-ink);font-size:12px}
+.dotted-journal .section-eyebrow:not(.script-eyebrow){display:none}
+.dotted-journal .script-eyebrow{color:#a24f37;font-size:25px;margin-bottom:10px}
+.dotted-journal .pixel-map-panel{background:#e7efcf;border:2px solid var(--journal-ink);border-radius:12px 17px 9px 11px;padding:21px;box-shadow:4px 5px 0 #b3a178;top:22px}
+.dotted-journal .pixel-map-panel .pixel-section-title h3{color:#31582d}
+.dotted-journal .pixel-map-panel .pixel-section-title>button{background:#91b876;color:#223f20;border:2px solid #4a6738}
+.dotted-journal .journal-day-mode .pixel-page .pixel-map{border:5px solid #fffdf0;border-radius:9px!important;outline:2px solid #5b7244;box-shadow:3px 4px 0 #a1ac7d!important;height:350px;min-height:350px}
+.dotted-journal .pixel-map-controls>button,.dotted-journal .map-neighborhoods button,.dotted-journal .pixel-map-actions button{background:#fff5d6;border:1.5px solid #72573a;color:#59452e;border-radius:7px;padding:10px;min-height:44px;font-size:12px}
+.dotted-journal .pixel-map-controls label{font-size:12px;color:#4b5132}
+.dotted-journal .map-neighborhoods button[aria-pressed=true]{background:#86b36d;color:#223f22;border:2px solid #3f602c}
+.dotted-journal .pixel-map-actions button:first-child{background:#8bbbc4;color:#2f4d4c}
+.dotted-journal .pixel-map-caption,.dotted-journal .route-filter-note{font-size:12px!important;color:#505835}
+.dotted-journal .journal-emoji-pin{border:3px solid #fff9e4;outline:1.5px solid var(--journal-ink);box-shadow:2px 3px 0 #77593670;background:#75b59c}
+.dotted-journal .journal-emoji-pin.emoji-hotel{background:#dca051}.dotted-journal .journal-emoji-pin.emoji-food{background:#eab74a}.dotted-journal .journal-emoji-pin.emoji-blue{background:#6aa9ce}.dotted-journal .journal-emoji-pin.emoji-rose{background:#d88088}
+.dotted-journal .journal-emoji-pin>b{color:#3a3526;font-weight:800;outline:1px solid #7d654b}
+.dotted-journal .pixel-pin-label{color:var(--journal-ink)!important;border:1.5px solid #7d6347!important;background:#fffae9f5!important}
+.dotted-journal .pixel-stop-chips>button{border:1.5px solid #7c7151!important;background:#fff9e4!important;color:#51472e;min-height:42px;font-size:12px!important;box-shadow:1px 2px 0 #b1a57d;border-radius:8px}
+.dotted-journal .pixel-stop-chips small{font-size:10px;line-height:1.6;color:#6c5e42}
+.dotted-journal .route-choice{background:#fff9e5;border:1.5px dashed #8b7650;border-radius:8px;color:var(--journal-ink)}
+.dotted-journal .route-choice h4{color:#4e6231}
+.dotted-journal .route-profile-buttons button{border:1.5px solid #6c704b;background:#f9edc7;color:#5b4b30;min-height:44px}
+.dotted-journal .route-profile-buttons button[aria-pressed=true]{background:#8fb375;color:#233d1d;border-color:#416138}
+.dotted-journal .route-category-filter button{border:1px solid #807452;background:#fff9df;color:#514a31;min-height:44px}
+.dotted-journal .route-category-filter button[aria-pressed=true]{background:#c7d993;border-color:#637a42}
+.dotted-journal .route-family-note,.dotted-journal .route-meetup,.dotted-journal .route-booking-note{font-size:13px!important;color:#5d4b36!important}
+.dotted-journal .inline-route-planner{background:#f9edc7;border:1.5px dashed #8e7145;border-radius:8px}
+.dotted-journal .route-planner-title b{font-size:24px;color:#6d4c32}
+.dotted-journal .route-planner-title small{font-size:12px;color:#6c533c}
+.dotted-journal .inline-route-planner select{min-height:44px;background:#fff9ec;border:1.5px solid #7d6346;color:#513d2b;font-size:14px}
+.dotted-journal .route-mode-buttons button{min-height:44px;background:#fff6dc;color:#5c482e;border:1.5px solid #92754c;font-size:12px}
+.dotted-journal .route-mode-buttons button[aria-pressed=true]{background:#e6ae66;color:#503419}
+.dotted-journal .route-status-note,.dotted-journal .route-existing-note{font-size:12px;color:#685136}
+.dotted-journal .load-inline-route{background:#9abd7f;color:#28431e;border:2px solid #516439;border-radius:7px;font-size:16px;min-height:44px}
+.dotted-journal .fitness-walking{position:relative;background:#fff3cd;border:2px solid var(--journal-ink);border-radius:5px 12px 6px 12px;box-shadow:3px 4px 0 #cba874;padding:22px}
+.dotted-journal .fitness-walking:before{content:'';position:absolute;left:15px;right:15px;top:9px;border-top:3px dotted #a58d66}
+.dotted-journal .fitness-walking>.pixel-section-title{padding-top:8px}
+.dotted-journal .fitness-walking .pixel-section-title h3{color:#61482c}
+.dotted-journal .fitness-walking .walking-split{gap:13px}
+.dotted-journal .fitness-card{background:#e2efcc!important;border:2px solid #6e7748!important;box-shadow:2px 3px 0 #c4ad7a!important;border-radius:8px!important;padding:18px!important}
+.dotted-journal .fitness-card.explore{background:#ffe0be!important;border-color:#a46b3d!important}
+.dotted-journal .fitness-head>span{background:#a6c67b;border:1px solid #597b39;border-radius:50%;height:39px;width:39px}
+.dotted-journal .explore .fitness-head>span{background:#f2b465;border-color:#9c622e}
+.dotted-journal .fitness-head b{font-size:14px;color:#344e27}
+.dotted-journal .fitness-head small{font-size:11px!important;color:#526444!important}
+.dotted-journal .explore .fitness-head b,.dotted-journal .explore .fitness-head small{color:#764622!important}
+.dotted-journal .fitness-card strong{color:#35662d;margin:12px 0 8px;gap:5px;font-weight:800}
+.dotted-journal .fitness-card.explore strong{color:#995122}
+.dotted-journal .fitness-card strong>span{font-size:clamp(34px,18cqw,52px);font-weight:800;letter-spacing:-.04em}
+.dotted-journal .fitness-card strong>i{font-size:clamp(21px,10cqw,29px);font-weight:700}
+.dotted-journal .fitness-unit,.dotted-journal .fitness-card.explore .fitness-unit{font:800 15px/1.5 -apple-system,sans-serif;letter-spacing:.12em;color:#496235}
+.dotted-journal .fitness-unit>span{font:11px/1.5 -apple-system,sans-serif;letter-spacing:0;color:#5d6146!important}
+.dotted-journal .fitness-walking .walk-assumption{font-size:13px;line-height:1.9;color:#6b5238}
+.dotted-journal .rest-tip{background:#c7dfa0;border:1.5px solid #678346;color:#3b5629;border-radius:8px;padding:13px;font-size:14px;line-height:1.8}
+.dotted-journal .warm-timeline{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.dotted-journal .warm-timeline .pixel-section-title h3{background:var(--journal-yellow);padding:7px 14px;border:2px solid var(--journal-ink);border-radius:8px 5px 11px 4px;transform:rotate(-1deg);box-shadow:2px 3px 0 #d6b47a;font-size:26px}
+.dotted-journal .warm-timeline .section-note{font-size:13px;color:#71563e;line-height:1.8;margin-top:16px}
+.dotted-journal .warm-timeline li{padding-bottom:19px}
+.dotted-journal .warm-timeline .timeline-period-label{padding:5px 0 15px;display:block}
+.dotted-journal .timeline-period-label>span{display:inline-block;border:1.5px solid var(--journal-ink);border-radius:6px;background:#f8d67e!important;color:#654829!important;padding:6px 14px;box-shadow:2px 2px 0 #b89d72;font:600 17px/1.5 var(--hand)}
+.dotted-journal .timeline-period-label.period-afternoon>span{background:#a8c78b!important;color:#34552e!important}
+.dotted-journal .timeline-period-label.period-evening>span{background:#c3afe3!important;color:#4e395d!important}
+.dotted-journal .warm-timeline time{font:600 19px/1.35 var(--script);color:#87502f}
+.dotted-journal .warm-timeline .moment-clock time[data-journal-clock]{font:600 15px/1.6 -apple-system,sans-serif;font-variant-numeric:tabular-nums;color:#6b462d}
+.dotted-journal .moment-clock time[data-journal-clock]>b{display:block;font-size:15px;white-space:nowrap}
+.dotted-journal .moment-clock time[data-journal-clock]>b+b{font-size:12px}
+.dotted-journal .moment-clock time[data-journal-clock]>small{display:block;font-size:10px;line-height:1.8;white-space:nowrap;font-weight:500;color:#74553f}
+.dotted-journal .moment-clock:after{border-left:2px dashed #b2946c}
+.dotted-journal .warm-timeline .moment-clock>span{border:2px solid var(--journal-ink);background:#f6d283;color:#76522c;width:32px;height:32px}
+.dotted-journal .warm-timeline details{border:2px solid #8d6848!important;box-shadow:3px 3px 0 #d9bc94;border-radius:7px 12px 5px 9px;background:#fff3d8!important}
+.dotted-journal .warm-timeline li[data-period=afternoon] details{background:#e8f0db!important;border-color:#6b8155!important;box-shadow:3px 3px 0 #bed09d}
+.dotted-journal .warm-timeline li[data-period=evening] details{background:#f0e7f8!important;border-color:#8a6a9b!important;box-shadow:3px 3px 0 #ccb4dd}
+.dotted-journal .warm-timeline summary{padding:13px 15px;min-height:76px}
+.dotted-journal .warm-timeline summary small{font:12px/1.6 -apple-system,sans-serif;color:#805a32}
+.dotted-journal .warm-timeline summary b{font:600 19px/1.6 var(--hand);color:var(--journal-ink)}
+.dotted-journal .warm-timeline li details p{font:14px/1.9 -apple-system,sans-serif;color:#624b37;padding:0 15px 15px}
+.dotted-journal .timeline-keepsake{font-size:18px;color:#90613f}
+.dotted-journal .pixel-foods{border:0;background:transparent;padding:0;box-shadow:none}
+.dotted-journal .pixel-foods .pixel-section-title h3{display:inline-block;background:#f3b47e;border:2px solid var(--journal-ink);padding:7px 13px;border-radius:5px 9px 4px 9px;box-shadow:2px 3px 0 #c99265;color:#663e28}
+.dotted-journal .pixel-foods>.section-note{font-size:13px;color:#755339;line-height:1.8}
+.dotted-journal .food-card-grid{gap:23px}
+.dotted-journal .food-card{border:2px solid var(--journal-ink);background:#fff9e9;border-radius:10px;box-shadow:4px 5px 0 #d2aa7b;overflow:hidden}
+.dotted-journal .food-image{border-bottom:2px solid var(--journal-ink);min-height:170px;background:#f5dba8}
+.dotted-journal .food-body{padding:18px}
+.dotted-journal .food-meta b{background:#efb178;color:#673c1d;border:1px solid #a76936;border-radius:5px;padding:5px 9px;font-size:12px}
+.dotted-journal .food-meta>span{font-size:12px;color:#7b4d2b}
+.dotted-journal .food-body h4{font:600 25px/1.5 var(--hand);color:#6b4228;margin:12px 0 3px}
+.dotted-journal .food-body p{font:14px/1.85 -apple-system,sans-serif;color:#684d36}
+.dotted-journal .food-body .name-en{font:20px/1.5 var(--script);color:#91603d}
+.dotted-journal .food-order{background:#ffedc1;border-radius:6px;padding:10px}
+.dotted-journal .food-body .food-comfort{background:#e3edc9;color:#43582d;border-radius:6px;padding:10px;font-size:13px}
+.dotted-journal .food-actions :is(button,a){min-height:44px;background:#f3bb75;border:1.5px solid #845b32;color:#573a23;border-radius:6px;padding:10px 12px;font-size:13px}
+.dotted-journal .food-actions a{background:#fff1cb;color:#684724}
+.dotted-journal .food-body details{font-size:12px;color:#705038}.dotted-journal .food-body details summary{min-height:44px;padding-top:12px}
+.dotted-journal .culture-note{background:#ffebaf;border:2px dashed #9d6b3b;outline:5px solid #fff3cc;border-radius:7px 13px 5px 11px;box-shadow:5px 6px 0 #ceae7d;transform:rotate(-.3deg);padding:24px}
+.dotted-journal .culture-label{font-size:13px;color:#7d5931}
+.dotted-journal .culture-note h3{font:600 28px/1.5 var(--hand);color:#744825}
+.dotted-journal .culture-place{font-size:21px;color:#97673e}
+.dotted-journal .culture-note p{font:14px/1.95 -apple-system,sans-serif;color:#6c4b2d}
+.dotted-journal .culture-note a{font-size:12px;color:#82512a;text-decoration:underline;text-underline-offset:3px}
+.dotted-journal .knowledge-stamp{color:#a6513c;border-color:#a6513c;background:#ffe9b4;font-size:9px}
+.dotted-journal .pixel-ideas{background:#eaf1d9;border:2px solid #6b774e;border-radius:8px 14px 6px 11px;box-shadow:3px 4px 0 #b4bf8a;padding:22px}
+.dotted-journal .pixel-ideas .pixel-section-title h3{color:#405c2e}
+.dotted-journal .ideas-list article{background:transparent;border:0;border-bottom:1px dashed #8c9a6c;padding:15px 0;box-shadow:none}
+.dotted-journal .ideas-list article:last-child{border-bottom:0}
+.dotted-journal .idea-glyph{background:#b4d17e;border:1.5px solid #6d8047;color:#3b5b2c;border-radius:7px;align-self:start}
+.dotted-journal .ideas-list h4{font:600 23px/1.5 var(--hand);color:#3c572e}
+.dotted-journal .ideas-list p,.dotted-journal .ideas-list .idea-tradeoff{font-size:14px!important;line-height:1.9;color:#4c5b37}
+.dotted-journal .pocket-callout{background:#f4cfb2;border:2px solid #835638;border-radius:8px;box-shadow:3px 4px 0 #c79972;padding:20px}
+.dotted-journal .pocket-callout h3{font-size:26px;color:#6d412c}.dotted-journal .pocket-callout p{font-size:13px;color:#76543b}
+.dotted-journal .pocket-callout button{border:2px solid var(--journal-ink);background:#f2a68c;color:#663c2d;border-radius:7px;min-height:44px;font-size:16px}
+.dotted-journal .pixel-day-footer{border-top:2px dashed #b7976d;padding-top:20px}
+.dotted-journal .pixel-day-footer button{background:#f9d66d;color:#604021;border:2px solid var(--journal-ink);border-radius:8px;box-shadow:2px 3px 0 #c19a60;min-height:46px}
+.dotted-journal .pixel-day-footer small{font-size:12px;color:#75583e}
+.dotted-journal .journal-sidebar{background:#fff4d7;border:2px solid var(--journal-ink);box-shadow:4px 5px 0 #b68b62;border-radius:9px 16px 16px 8px;padding:15px 7px;top:88px;bottom:108px}
+.dotted-journal .journal-sidebar header>span{color:#775332;font-weight:700}
+.dotted-journal .journal-sidebar nav{gap:14px}
+.dotted-journal .journal-sidebar nav button{border:2px solid var(--journal-ink);box-shadow:2px 3px 0 #c49d70;border-radius:7px;background:#f9ce65;padding:11px 3px;color:var(--journal-ink);min-height:67px;transform:rotate(-2deg)}
+.dotted-journal .journal-sidebar nav button:nth-child(2){background:#f1a09a;transform:rotate(2deg)}
+.dotted-journal .journal-sidebar nav button:nth-child(3){background:#91c0c9;transform:rotate(-1deg)}
+.dotted-journal .journal-sidebar nav button:nth-child(4){background:#baa6d9;transform:rotate(1deg)}
+.dotted-journal .journal-sidebar nav button:nth-child(5){background:#a4c780;transform:rotate(-2deg)}
+.dotted-journal .journal-sidebar nav b{font:600 12px/1.5 var(--hand)}
+.dotted-journal .journal-sidebar>p{color:#805537;font-size:19px}.dotted-journal .journal-sidebar>p small{color:#76573a}
+.dotted-journal .day-tabs{background:#e9cda6e8;backdrop-filter:none;box-shadow:none;padding-top:12px;gap:10px}
+.dotted-journal .day-tabs>button,.dotted-journal .day-tabs>button:nth-child(n){border:2px solid var(--journal-ink);border-radius:10px 10px 5px 5px;background:#ffdc85;box-shadow:2px 3px 0 #b68b5c;color:var(--journal-ink);min-height:64px}
+.dotted-journal .day-tabs>button:nth-child(2n){background:#a9cd87}.dotted-journal .day-tabs>button:nth-child(3n){background:#f3aca0}.dotted-journal .day-tabs>button:nth-child(4n){background:#97c5d6}.dotted-journal .day-tabs>button:nth-child(5n){background:#c0addc}
+.dotted-journal .day-tabs>button.selected{background:#7fa85b;color:#1c351c;border:2.5px solid #39532c;box-shadow:3px 4px 0 #527039;transform:translateY(-7px) rotate(-3deg)}
+.dotted-journal .day-tabs>button.selected:before{color:#ad433d;background:#fff4da;border:1px solid #8d5a3e;border-radius:50%;height:20px;width:20px;font:700 19px/20px var(--script);right:2px;top:-12px}
+.dotted-journal .day-tabs>button>b{font-size:24px;font-weight:700}.dotted-journal .day-tabs>button>small{font-size:10px}
+.dotted-journal .pocket-dialog>section{background-color:var(--journal-paper);background-image:radial-gradient(#d5bea0 .8px,transparent .8px);background-size:18px 18px;border:3px solid var(--journal-ink);border-radius:16px;box-shadow:6px 7px 0 #c6a077}
+.dotted-journal .pocket-dialog header{border-bottom:2px dashed #c79c75;background:#fff5df;border-radius:12px 12px 0 0;padding:22px 26px}
+.dotted-journal .pocket-dialog h2{font:600 29px/1.5 var(--hand);color:var(--journal-ink)}
+.dotted-journal .pocket-dialog header>div>span{color:#7e5738;font-size:10px}
+.dotted-journal .pocket-dialog [data-close-pocket]{width:44px;height:44px;border:2px solid #875a39;background:#f7c480;border-radius:50%;color:#573824;flex-shrink:0}
+.dotted-journal #japan-pocket{--jp-ink:#593b2b;--jp-body:#684b38;--jp-border:#b59976}
+.dotted-journal .jp-welcome{border:2px solid #805638;background:#fff0c1;border-radius:10px;box-shadow:3px 4px 0 #d3b482}
+.dotted-journal .jp-welcome h3{color:#5b6e35}.dotted-journal .jp-welcome:before{background:#9fc477;border:1px solid #688044}
+.dotted-journal .jp-tabs button{border:1.5px solid #805b3f;background:#f9d984;color:#573f25}
+.dotted-journal .jp-tabs button:nth-child(3n){background:#a9c985}.dotted-journal .jp-tabs button:nth-child(3n+1){background:#f0b29c}
+.dotted-journal .jp-tabs button[aria-pressed=true]{background:#4c713c;color:#fff9e9;border-color:#2f502b;box-shadow:1px 2px 0 #35512a}
+.dotted-journal .day-tabs>button.selected,
+.dotted-journal .map-neighborhoods button[aria-pressed=true],
+.dotted-journal .route-profile-buttons button[aria-pressed=true],
+.dotted-journal .weather-places button[aria-pressed=true],
+.dotted-journal .jp-tabs button[aria-pressed=true]{background:#426b36;color:#fff;font-weight:700;border-color:#2d4a25}
+.dotted-journal .day-tabs>button.selected :is(b,small,.px-icon){color:#fff;font-weight:700}
+.dotted-journal .route-category-filter button[aria-pressed=true],
+.dotted-journal .route-mode-buttons button[aria-pressed=true]{background:#326a80;color:#fff;font-weight:700;border-color:#245063}
+.dotted-journal .jp-note-body footer button[aria-pressed=true],
+.dotted-journal .phrase-categories button.selected{background:#72558f;color:#fff;font-weight:700;border-color:#513b68}
+.dotted-journal .message-compose-bottom>button{color:#fff;font-weight:700}
+.dotted-journal .jp-search{border:2px solid #7e6c49;box-shadow:2px 3px 0 #d0b990}
+.dotted-journal .jp-note{border:1.5px solid #977251;border-left:5px solid var(--note);box-shadow:2px 3px 0 #dfc6a3}
+.dotted-journal .jp-note summary{background:var(--paper)}
+.dotted-journal #japan-pocket .tone-blue{--paper:#d4eaf1;--note:#578da1}.dotted-journal #japan-pocket .tone-peach{--paper:#ffe2bf;--note:#b5793d}.dotted-journal #japan-pocket .tone-rose{--paper:#fad9d4;--note:#bc6b69}.dotted-journal #japan-pocket .tone-lavender{--paper:#e5d9f3;--note:#9876b1}.dotted-journal #japan-pocket .tone-sage{--paper:#e0ebc4;--note:#6d923e}
+.dotted-journal .jp-index button,.dotted-journal .jp-quick button{border:1.5px solid #866c49;box-shadow:2px 3px 0 #cfb48c}
+.dotted-journal .jp-quick button{background:#add2d5}.dotted-journal .jp-quick button:nth-child(2){background:#fbd484}.dotted-journal .jp-quick button:nth-child(3){background:#f2b2a8}
+.dotted-journal .jp-emergency{border:2px solid #9b5b4e;background:#f7bfb0}
+.dotted-journal .jp-emergency strong{color:#933b30}.dotted-journal .jp-emergency>div a{border:2px solid #a45d4b}
+.dotted-journal .family-card{border:2px solid var(--journal-ink);box-shadow:4px 5px 0 #cba982;border-radius:11px;background:var(--family-paper)}
+.dotted-journal .family-rose{--family-ink:#924c57;--family-soft:#df8d9a;--family-paper:#ffe6df}
+.dotted-journal .family-sage{--family-ink:#456a32;--family-soft:#98bf69;--family-paper:#eaf1ce}
+.dotted-journal .family-peach{--family-ink:#8a5425;--family-soft:#edb55d;--family-paper:#ffedc7}
+.dotted-journal .family-blue{--family-ink:#366b83;--family-soft:#80b5cf;--family-paper:#dff0f0}
+.dotted-journal .family-tape{background:#dfbb82bd;border:1px solid #9f7946}
+.dotted-journal .family-tags span{background:#fff7df;border:1.5px solid #9f7856;color:var(--family-ink);font-size:13px}
+.dotted-journal .family-card-note{font:14px/1.8 -apple-system,sans-serif;color:#6c4b33}
+.dotted-journal .family-material-note{background:#fff0c6;border:1.5px dashed #a47a43;color:#795433}
+.dotted-journal #message-form{background:#f9d7c9;border:2px solid #845b3e;border-radius:10px;box-shadow:3px 4px 0 #cfaa84}
+.dotted-journal #message-form:before{background:#a2c47cd4;border:1px solid #6d8b47}
+.dotted-journal .message-board :is(input,select,textarea){border:1.5px solid #95674b;background:#fffae9;color:#583d2a;font-size:16px}
+.dotted-journal .message-board label{font-size:14px;color:#64412d}
+.dotted-journal .message-compose-bottom>button{background:#b64d4b;color:#fff9e9;border:2px solid #773936;box-shadow:2px 3px 0 #ac7862;min-height:44px}
+.dotted-journal .message-card{background:#fff0b7;border:2px solid #916c43;border-radius:7px;box-shadow:3px 4px 0 #ceaa70}
+.dotted-journal .message-card:nth-child(3n+2){background:#e1edc4}.dotted-journal .message-card:nth-child(3n){background:#f9d9ca}
+.dotted-journal .message-card b{color:#6c432b}.dotted-journal .message-card p{color:#61442e;font-size:15px}
+.dotted-journal .board-empty{background:#fff5d7;border:2px dashed #a87544;color:#8e5638}
+.dotted-journal .board-toolbar :is(button,select),.dotted-journal #load-more-messages{border:1.5px solid #7f613e;background:#c4d793;color:#3c552c;min-height:44px}
+.dotted-journal .warm-cover-copy h1,.dotted-journal .hero .warm-cover-copy h1{color:var(--journal-ink);font-weight:600}
+.dotted-journal .hero{background:#fff4d2;border:3px solid var(--journal-ink);border-radius:15px;box-shadow:5px 6px 0 #b79067}
+.dotted-journal .cover-ticket{border:2px dashed #98683e;background:#ffd877;color:#654026}
+.dotted-journal .hero .button{background:#a3c879;border:2px solid #576a34;box-shadow:3px 4px 0 #9da563;color:#2f4b20;border-radius:8px}
+.dotted-journal .warm-cover-collage figure{border:2px solid #745034;box-shadow:4px 5px 0 #c29a72;background:#fffaf0}
+.dotted-journal .warm-section-heading h2{color:#634327}
+@media(min-width:701px) and (max-width:1100px){
+  .dotted-journal .pixel-main-grid{padding:23px 23px 28px 32px;gap:27px 24px}
+  .dotted-journal .pixel-day-heading{gap:12px;padding-right:27px}
+  .dotted-journal .pixel-day-heading h2{font-size:25px}
+  .dotted-journal .pixel-map-panel{padding:16px}
+  .dotted-journal .pixel-section-title h3{font-size:23px}
+}
+@media(max-width:700px){
+  .dotted-journal .journal-appbar{height:65px;padding:0 12px}
+  .dotted-journal .journal-brand{font-size:24px;gap:5px}
+  .dotted-journal .journal-brand small{font-size:6px}
+  .dotted-journal .appbar-actions button,.dotted-journal .appbar-actions button:last-child{font-size:12px;min-height:44px;padding:9px 11px}
+  .dotted-journal .journal-day-mode main{width:calc(100% - 22px);margin:78px auto 0}
+  .dotted-journal .journal-day-mode .pixel-page{height:calc(100dvh - 172px - env(safe-area-inset-bottom));border-width:2.5px;border-radius:13px 16px 12px 10px;box-shadow:3px 4px 0 #fff4d8,5px 6px 0 #9a7452,7px 8px 0 #ceac83}
+  .dotted-journal .pixel-page:before{left:12px;border-left-width:1.5px}
+  .dotted-journal .pixel-main-grid{padding:19px 15px 25px 25px;gap:26px}
+  .dotted-journal .crew-ribbon{font-size:10px;gap:7px}
+  .dotted-journal .crew-ribbon small{font-size:9px}.dotted-journal .crew-dots i{width:23px;height:23px;font-size:13px}
+  .dotted-journal .crew-ribbon>b{font-size:10px;padding:6px}
+  .dotted-journal .pixel-day-heading{margin-top:21px;gap:12px;padding-right:25px;min-height:101px}
+  .dotted-journal .pixel-day-heading h2{font-size:25px;line-height:1.45}
+  .dotted-journal .pixel-day-heading p{font-size:9px;line-height:1.6}
+  .dotted-journal .pixel-day-heading>div:nth-child(2)>span{font-size:11px}
+  .dotted-journal .pixel-date{width:49px;min-width:49px;border-width:1.5px;padding:7px 3px}
+  .dotted-journal .pixel-date>b{font-size:40px}.dotted-journal .pixel-date>span{font-size:8px}.dotted-journal .pixel-date small{font-size:8px}.dotted-journal .pixel-date:before{width:28px;left:9px}
+  .journal-star-sticker{font-size:26px;right:-4px;top:4px}
+  .dotted-journal .warm-collage{height:235px;min-height:235px}
+  .dotted-journal .warm-collage figure{border-width:1.5px}
+  .dotted-journal .warm-collage figcaption{font-size:14px}
+  .dotted-journal .warm-collage figcaption small{font-size:13px}
+  .dotted-journal .pixel-day-note{font-size:15px;line-height:1.8;padding:13px;margin-top:20px}
+  .dotted-journal .family-note b{font-size:19px}.dotted-journal .family-note p{font-size:14px}
+  .journal-weather-fold{margin-top:16px}.journal-weather-fold>summary{padding:11px 12px}.journal-weather-fold>summary b{font-size:17px}.journal-weather-fold>summary small{font-size:11px}
+  .dotted-journal .journal-weather-fold .weather-paper{padding:15px 12px}
+  .dotted-journal .pixel-section-nav{top:0;padding:9px 0;background:#fffaf0f5;gap:6px;box-shadow:0 3px 0 #fffaf0;z-index:8}
+  .dotted-journal .pixel-section-nav button{font-size:14px;min-height:44px;padding:8px 3px;gap:4px}
+  .dotted-journal .pixel-section-nav .px-icon{width:16px;height:16px}
+  .dotted-journal .pixel-section-title{gap:8px;flex-wrap:wrap}
+  .dotted-journal .pixel-section-title h3{font-size:26px}
+  .dotted-journal .pixel-section-title>button{font-size:11px;padding:7px 9px;min-height:44px}
+  .dotted-journal .pixel-map-panel{padding:15px 12px;scroll-margin-top:68px}
+  .dotted-journal .pixel-map-panel .pixel-section-title h3{font-size:26px}
+  .dotted-journal .script-eyebrow{font-size:24px}
+  .dotted-journal .journal-day-mode .pixel-page .pixel-map{height:330px;min-height:330px;border-width:4px}
+  .dotted-journal .pixel-map-controls{gap:8px;align-items:center}
+  .dotted-journal .pixel-map-controls>button,.dotted-journal .map-neighborhoods button,.dotted-journal .pixel-map-actions button{font-size:11px;padding:9px 8px;min-height:44px}
+  .dotted-journal .pixel-stop-chips>button{font-size:11px!important;min-height:44px}.dotted-journal .pixel-stop-chips small{font-size:9px}
+  .dotted-journal .route-profile-buttons{flex-wrap:wrap}.dotted-journal .route-profile-buttons button{flex:1 1 85px;font-size:11px}
+  .dotted-journal .route-category-filter button{font-size:11px}
+  .dotted-journal .fitness-walking{padding:21px 14px 16px;scroll-margin-top:70px}
+  .dotted-journal .fitness-card{padding:16px!important}.dotted-journal .fitness-head b{font-size:13px}
+  .dotted-journal .fitness-head small{font-size:11px!important}.dotted-journal .fitness-head{margin-bottom:13px}
+  .dotted-journal .fitness-unit{font-size:15px}.dotted-journal .fitness-walking .walk-assumption{font-size:13px}
+  .dotted-journal .warm-timeline{padding:0;scroll-margin-top:70px}
+  .dotted-journal .warm-timeline .pixel-section-title h3{font-size:24px;padding:7px 10px}
+  .dotted-journal .warm-timeline li{grid-template-columns:56px minmax(0,1fr);gap:10px;padding-bottom:17px}
+  .dotted-journal .warm-timeline time{font-size:18px}
+  .dotted-journal .warm-timeline summary{padding:11px;min-height:76px}.dotted-journal .warm-timeline summary b{font-size:18px}.dotted-journal .warm-timeline summary small{font-size:11px}
+  .dotted-journal .warm-timeline li details p{font-size:14px;padding:0 11px 13px}
+  .dotted-journal .timeline-period-label>span{font-size:16px;padding:6px 11px}
+  .dotted-journal .culture-note{padding:20px 17px;scroll-margin-top:70px}.dotted-journal .culture-note h3{font-size:25px;padding-right:35px}.dotted-journal .culture-note p{font-size:14px}
+  .dotted-journal .knowledge-stamp{font-size:8px;right:12px;top:16px}
+  .dotted-journal .pixel-foods{padding:0;scroll-margin-top:70px}
+  .dotted-journal .food-card-grid{gap:22px}.dotted-journal .food-body{padding:16px}.dotted-journal .food-body h4{font-size:25px}.dotted-journal .food-body p{font-size:14px}.dotted-journal .food-body .name-en{font-size:20px}
+  .dotted-journal .pixel-ideas{padding:19px 14px;scroll-margin-top:70px}.dotted-journal .ideas-list h4{font-size:22px}
+  .dotted-journal .pocket-callout{padding:18px 14px}.dotted-journal .pocket-callout h3{font-size:25px}.dotted-journal .pocket-callout p{font-size:13px}
+  .dotted-journal .day-tabs{gap:5px;padding:11px 7px calc(9px + env(safe-area-inset-bottom))}
+  .dotted-journal .day-tabs>button,.dotted-journal .day-tabs>button:nth-child(n){min-height:61px;border-width:1.5px;border-radius:8px 8px 4px 4px;gap:2px}
+  .dotted-journal .day-tabs>button>b{font-size:20px}.dotted-journal .day-tabs>button>small{font-size:9px}.dotted-journal .day-tabs>button.selected{border-width:2px;transform:translateY(-5px) rotate(-3deg)}
+  .dotted-journal .day-tabs>button>span>.px-icon{width:20px;height:20px}
+  .dotted-journal .journal-sidebar{top:0;left:0;bottom:0;width:min(290px,85vw);padding:23px 20px;border-radius:0 16px 16px 0}
+  .dotted-journal .journal-sidebar header>button{height:44px;width:44px;border:2px solid #805735;border-radius:50%;background:#f6ca73;color:#5c3c24;font-size:24px}
+  .dotted-journal .journal-sidebar nav button{min-height:59px;padding:11px 15px;text-align:left}.dotted-journal .journal-sidebar nav b{font-size:17px}
+  .dotted-journal .pocket-dialog{padding:12px}.dotted-journal .pocket-dialog>section{border-width:2px;max-height:calc(100dvh - 26px)}.dotted-journal .pocket-dialog header{padding:17px 18px}.dotted-journal .pocket-dialog h2{font-size:26px}
+  .dotted-journal .jp-note-heading strong{font-size:15px}.dotted-journal .jp-note-body ul{font-size:14px}
+  .dotted-journal .message-board label{font-size:14px}.dotted-journal .message-card p{font-size:15px}
+}
+@media(max-width:360px){
+  .dotted-journal .journal-brand{font-size:20px}.dotted-journal .journal-brand small{font-size:5px}.dotted-journal .appbar-actions button:last-child{padding:8px;font-size:11px}
+  .dotted-journal .pixel-main-grid{padding:18px 12px 22px 22px;gap:25px}.dotted-journal .crew-ribbon{font-size:9px;gap:5px}.dotted-journal .crew-dots i{width:20px;height:20px}.dotted-journal .crew-ribbon>b{padding:5px;font-size:9px}
+  .dotted-journal .pixel-day-heading{gap:10px;padding-right:18px}.dotted-journal .pixel-day-heading h2{font-size:23px}.journal-star-sticker{font-size:22px;right:-3px}
+  .dotted-journal .pixel-date{width:43px;min-width:43px}.dotted-journal .pixel-date>b{font-size:36px}.dotted-journal .pixel-date:before{width:24px;left:7px}
+  .dotted-journal .warm-collage figcaption{font-size:12px}.dotted-journal .warm-collage figcaption small{font-size:11px}
+  .dotted-journal .pixel-section-nav button{font-size:12px}.dotted-journal .pixel-section-nav .px-icon{width:14px;height:14px}
+  .dotted-journal .pixel-map-panel{padding:14px 10px}.dotted-journal .pixel-section-title h3,.dotted-journal .pixel-map-panel .pixel-section-title h3{font-size:23px}
+  .dotted-journal .fitness-walking{padding:21px 11px 15px}.dotted-journal .fitness-card{padding:14px!important}.dotted-journal .fitness-head b{font-size:12px}
+  .dotted-journal .warm-timeline li{grid-template-columns:46px minmax(0,1fr);gap:8px}.dotted-journal .warm-timeline summary b{font-size:17px}.dotted-journal .warm-timeline time{font-size:17px}
+  .dotted-journal .day-tabs{gap:4px;padding-left:5px;padding-right:5px}.dotted-journal .day-tabs>button>b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.dotted-journal *, .dotted-journal *:before,.dotted-journal *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Daily use: keep the paper, give useful information priority. */
+.practical-journal .pixel-main-grid{display:flex;flex-direction:column;grid-template-columns:none;grid-template-areas:none;gap:22px}
+.practical-journal .pixel-day-heading{min-height:76px;margin-top:0;padding-bottom:0}
+.practical-journal .pixel-day-heading h2{font-size:28px;margin:4px 0}
+.practical-journal .pixel-date{width:51px;min-width:51px;padding:5px 3px}
+.practical-journal .pixel-date>b{font-size:39px}
+.practical-journal .journal-star-sticker{font-size:23px;top:3px}
+.practical-journal .weather-compact{background:#e9f1e8;border:1px solid #a9bda3;box-shadow:none;border-radius:8px;margin:14px 0 0;padding:0;transform:none}
+.practical-journal .weather-compact:before{display:none}
+.practical-journal .weather-compact .weather-details{margin:0}
+.practical-journal .weather-compact .weather-details>summary{padding:12px;list-style:none;min-height:72px}
+.practical-journal .weather-compact .weather-details>summary::-webkit-details-marker{display:none}
+.weather-glance{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;font:13px/1.6 -apple-system,sans-serif;color:#38543b}
+.weather-glance-icon{font-size:23px}
+.weather-glance>strong{font:700 20px/1.5 -apple-system,sans-serif;letter-spacing:-.03em}
+.weather-glance>small{font:11px/1.5 -apple-system,sans-serif;color:#6d5b32;background:#f8e7b8;border-radius:3px;padding:1px 5px}
+.weather-glance>i{margin-left:auto;font:20px/1 sans-serif;font-style:normal}
+.weather-details[open] .weather-glance>i{transform:rotate(180deg)}
+.practical-journal .weather-clothes-line{display:block;margin-top:5px;color:#4a563d;font:13px/1.8 -apple-system,sans-serif}
+.weather-clothes-line small{font-size:11px;color:#716447}
+.weather-expanded{border-top:1px dashed #a8b79d;padding:4px 13px 13px}
+.practical-journal .weather-expanded p{font:13px/1.8 -apple-system,sans-serif}
+.practical-journal .weather-expanded .weather-source{font-size:11px;color:#6a705d}
+.weather-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:7px 0}
+.weather-tools .weather-places{margin:0;flex-wrap:wrap}
+.practical-journal .weather-tools button{min-height:44px;white-space:nowrap}
+.practical-journal .weather-metrics{font-size:13px;gap:12px}
+.practical-journal .pixel-section-nav{gap:7px}
+.practical-journal .pixel-section-nav button{font-size:16px;box-shadow:1px 2px 0 #c1a07d}
+.practical-journal .pixel-section-title h3{font-size:23px}
+.practical-journal .warm-timeline .pixel-section-title h3{font-size:23px;background:transparent;border:0;box-shadow:none;transform:none;padding:0}
+.practical-journal .warm-timeline .section-note{margin:5px 0 12px;font-size:12px}
+.practical-journal .warm-timeline li{padding-bottom:3px;gap:10px}
+.practical-journal .warm-timeline .timeline-period-label{padding:2px 0;margin:12px 0 7px}
+.practical-journal .timeline-period-label>span{font:700 12px/1.5 -apple-system,sans-serif;box-shadow:none;border:0;padding:5px 9px;transform:none}
+.practical-journal .warm-timeline li details{border:0!important;border-bottom:1px dashed #c9b697!important;background:transparent!important;box-shadow:none!important;border-radius:0}
+.practical-journal .warm-timeline li details[open]{background:#fff3da!important;border-radius:5px}
+.practical-journal .warm-timeline summary{padding:9px 10px;min-height:48px}
+.practical-journal .warm-timeline summary b{font:600 16px/1.6 -apple-system,sans-serif}
+.practical-journal .warm-timeline .moment-clock{padding-top:10px}
+.practical-journal .warm-timeline .moment-clock>span{display:none}
+.practical-journal .warm-timeline li details p{padding:0 10px 12px;font-size:14px}
+.practical-journal .pixel-map-panel{padding:16px;box-shadow:2px 3px 0 #b3a178}
+.practical-journal .route-choice{border:0;background:transparent;box-shadow:none;margin:9px 0 12px;padding:0}
+.practical-journal .route-choice-heading{display:none}
+.practical-journal .route-profile-buttons{margin:5px 0 7px}
+.practical-journal .pixel-map-caption{font-size:11px!important;margin:10px 0 5px}
+.practical-fold{min-width:0;max-width:100%;border:0;border-bottom:1px dashed #c4ad88;color:#654f37}
+.practical-fold>summary{cursor:pointer;min-height:44px;padding:11px 1px;font:600 13px/1.6 -apple-system,sans-serif}
+.practical-fold[open]>summary{color:#416b38}
+.practical-journal .practical-map-filters{margin:4px 0 13px}
+.practical-journal .practical-place-list{margin:0 0 10px}
+.practical-journal .practical-directions>summary{font-size:16px;color:#315a36}
+.practical-journal .route-timeline-notes{margin:0 0 15px;border:1px dashed #b6aa83;border-radius:6px;background:#f3f1df;padding:0 12px}
+.practical-journal .route-timeline-notes>summary{padding:10px 0;font-size:14px;color:#42623c}
+.practical-journal .route-timeline-notes dl{margin:0 0 12px;font:14px/1.7 -apple-system,sans-serif}
+.practical-journal .route-timeline-notes dl>div+div{margin-top:10px}
+.practical-journal .route-timeline-notes dt{font-weight:700;color:#42623c}
+.practical-journal .route-timeline-notes dd{margin:3px 0 0;color:#654f37;overflow-wrap:anywhere}
+.practical-journal .practical-directions .inline-route-planner{margin-top:4px;padding:12px;box-shadow:none}
+.practical-journal .fitness-walking{padding:18px 16px 8px;box-shadow:none;border:1px solid #bd9d67}
+.practical-journal .fitness-card{box-shadow:none!important;padding:15px!important;border-width:1px!important}
+.practical-journal .fitness-head>span,.practical-journal .fitness-head small{display:none}
+.practical-journal .fitness-head{min-height:0;margin-bottom:0}
+.practical-journal .fitness-card strong{margin-top:7px}
+.practical-journal .fitness-unit>span{display:none}
+.practical-journal .practical-walk-details{border-bottom:0;margin-top:10px}
+.practical-journal .practical-culture{grid-area:culture;order:7;background:#fff2cf;padding:0 14px;border:1px solid #c1a67b;border-radius:7px;align-self:start}
+.practical-journal .practical-culture>summary{font-size:14px;line-height:1.7;padding:12px 0}
+.practical-journal .practical-culture .culture-note{background:transparent;border:0;box-shadow:none;padding:0 0 16px;margin:0;width:100%;transform:none}
+.practical-culture :is(.culture-label,.culture-note h3,.culture-place,.knowledge-stamp),.practical-culture .culture-note:before{display:none}
+.practical-journal .practical-ideas{grid-area:ideas;order:6;border:1px solid #a3b58b;border-radius:7px;background:#f0f3de;padding:0 14px;align-self:start}
+.practical-journal .practical-ideas .pixel-ideas{padding:0 0 15px;border:0;box-shadow:none;background:transparent}
+.practical-ideas .pixel-section-title{display:none}
+.practical-journal .food-card-grid{gap:16px}
+.practical-journal .food-card{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:start;border:1px solid #b99d7e;box-shadow:1px 2px 0 #d3bd9c;transform:none;padding:12px;gap:12px}
+.practical-journal .food-card .food-image{height:100px;min-height:0;border-radius:5px;overflow:hidden}
+.practical-journal .food-card .food-image img{height:100%;width:100%;object-fit:cover}
+.practical-journal .food-body{padding:0;min-width:0}
+.practical-journal .food-body h4{font:600 19px/1.5 var(--hand);margin:7px 0 2px}
+.practical-journal .food-body .name-en{font:11px/1.6 -apple-system,sans-serif;margin:0 0 3px}
+.practical-journal .food-meta{flex-wrap:wrap;gap:5px;font-size:11px}
+.practical-journal .food-body .practical-food-details p{font-size:14px;line-height:1.8}
+.practical-journal .food-body details>summary{min-height:44px;padding:10px 0;font-size:12px}
+.practical-journal .food-actions{flex-wrap:wrap;gap:7px;margin-top:9px}
+.practical-journal .food-actions :is(a,button){font-size:12px;padding:9px;min-height:44px}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.pixel-intro{order:0}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.pixel-section-nav{order:1}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.pixel-timeline{order:2}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.pixel-map-panel{order:3}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.pixel-walk-slot{order:4}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.pixel-foods{order:5}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.practical-ideas{order:6}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.practical-culture{order:7}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.pixel-day-footer{order:8}
+@media(max-width:700px){
+ .practical-journal .pixel-main-grid{padding-top:18px;gap:20px}
+ .practical-journal .pixel-intro{order:0}.practical-journal .pixel-section-nav{order:1}
+ .practical-journal .pixel-timeline{order:2}.practical-journal .pixel-map-panel{order:3}.practical-journal .pixel-walk-slot{order:4}.practical-journal .pixel-foods{order:5}
+ .practical-journal .pixel-day-heading{min-height:72px;margin-top:0;gap:13px}.practical-journal .pixel-day-heading h2{font-size:26px}
+ .practical-journal .pixel-date{width:47px;min-width:47px}.practical-journal .pixel-date>b{font-size:36px}
+ .practical-journal .weather-glance{font-size:12px;gap:4px 6px}.practical-journal .weather-glance>strong{font-size:19px}.practical-journal .weather-glance>small{font-size:10px}
+ .practical-journal .weather-clothes-line{font-size:12px}
+ .practical-journal .pixel-section-nav button{font-size:14px;padding:8px 2px}
+ .practical-journal .warm-timeline li{grid-template-columns:59px minmax(0,1fr);gap:7px}
+ .practical-journal .pixel-map-panel{padding:13px}
+ .practical-journal .food-card{grid-template-columns:76px minmax(0,1fr);padding:11px;gap:11px}
+ .practical-journal .food-card .food-image{height:84px}
+ .practical-journal .food-body h4{font-size:19px}
+ .practical-journal .fitness-card strong>span{font-size:39px}.practical-journal .fitness-card strong>i{font-size:25px}
+}
+@media(max-width:360px){
+ .practical-journal .pixel-day-heading h2{font-size:24px}.practical-journal .weather-glance>span:not(.weather-glance-icon){font-size:11px}
+ .practical-journal .weather-glance>small{margin-left:30px}.practical-journal .weather-clothes-line{font-size:11px}
+ .practical-journal .food-card{grid-template-columns:62px minmax(0,1fr);gap:9px;padding:9px}
+ .practical-journal .food-card .food-image{height:73px}.practical-journal .food-body h4{font-size:17px}
+}
+
+/* One mobile-first reading flow, with a fixed heading > metric > body scale. */
+html.practical-journal{--journal-title-size:28px;--journal-section-size:24px;--journal-metric-size:22px;--journal-body-size:14px}
+html.practical-journal body.journal-day-mode .pixel-page .pixel-main-grid{display:flex!important;flex-direction:column;align-items:stretch;grid-template-columns:none!important;grid-template-areas:none!important;gap:22px}
+html.practical-journal body.journal-day-mode .pixel-main-grid>*{grid-area:auto!important;float:none;min-width:0;max-width:100%;width:100%;align-self:stretch}
+html.practical-journal body.journal-day-mode .pixel-main-grid>.pixel-map-panel{position:relative!important;inset:auto!important;align-self:stretch}
+html.practical-journal .food-card-grid,html.practical-journal .walking-split{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px}
+html.practical-journal .pixel-day-heading h2{font-size:var(--journal-title-size);line-height:1.4}
+html.practical-journal .pixel-section-title h3,html.practical-journal .warm-timeline .pixel-section-title h3,html.practical-journal .pixel-map-panel .pixel-section-title h3{font-size:var(--journal-section-size);line-height:1.45}
+html.practical-journal .fitness-walking .fitness-card strong{display:flex;flex-wrap:wrap;gap:4px;margin:9px 0 5px}
+html.practical-journal .fitness-walking .fitness-card strong>span,html.practical-journal .fitness-walking .fitness-card strong>i{font:700 var(--journal-metric-size)/1.4 -apple-system,sans-serif;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+html.practical-journal .fitness-unit{font-size:12px;letter-spacing:.06em}
+html.practical-journal .fitness-card{padding:14px!important;min-height:0}
+html.practical-journal .fitness-head b{font-size:var(--journal-body-size)}
+html.practical-journal .weather-compact{padding:14px 15px 0}
+html.practical-journal .weather-heading-visible{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html.practical-journal .weather-heading-visible h3{font:600 var(--journal-section-size)/1.45 var(--hand);color:#31543a;margin:0}
+html.practical-journal .weather-heading-visible button{flex-shrink:0;min-width:44px;min-height:44px;border:1px solid #a7b49a;border-radius:6px;background:#fffbee;color:#31543a;font-size:22px}
+html.practical-journal .weather-heading-visible button:disabled{opacity:.6}
+html.practical-journal .weather-overview{display:flex;align-items:center;gap:13px;margin:9px 0 13px}
+html.practical-journal .weather-overview-icon{font-size:38px;line-height:1.2}
+html.practical-journal .weather-temperature{display:block;font:700 var(--journal-metric-size)/1.4 -apple-system,sans-serif;color:#2f4e35;font-variant-numeric:tabular-nums}
+html.practical-journal .weather-description{display:block;font:var(--journal-body-size)/1.7 -apple-system,sans-serif;color:#3d553e}
+html.practical-journal .weather-state{display:inline-block;font:12px/1.5 -apple-system,sans-serif;background:#f8e7b8;color:#71562f;border-radius:3px;padding:1px 6px;margin-top:3px}
+html.practical-journal .weather-outfit-visible{border-top:1px dashed #b1bda4;padding:10px 0 8px}
+html.practical-journal .weather-outfit-visible>b{display:block;font:600 14px/1.5 -apple-system,sans-serif;color:#3c5437}
+html.practical-journal .weather-outfit-visible small{font-weight:400;font-size:12px;color:#686648}
+html.practical-journal .weather-outfit-visible p{font:15px/1.75 -apple-system,sans-serif;color:#3b5138;margin:5px 0 0}
+html.practical-journal .weather-compact .weather-details{border-top:1px dashed #b1bda4;margin:0}
+html.practical-journal .weather-compact .weather-details>summary{padding:12px 0;min-height:44px;list-style:disclosure-closed;font:12px/1.7 -apple-system,sans-serif;color:#5d6c50}
+html.practical-journal .weather-compact .weather-details[open]>summary{list-style:disclosure-open}
+html.practical-journal .weather-compact .weather-expanded{padding:0 0 12px;border:0}
+@media(min-width:701px){html.practical-journal body.journal-day-mode main{max-width:760px;width:calc(100% - 156px);margin-left:max(124px,calc((100vw - 760px + 110px)/2));margin-right:24px}}
+@media(max-width:700px){html.practical-journal body.journal-day-mode .pixel-page .pixel-main-grid{padding:18px 15px 24px 25px;gap:20px}}
+@media(max-width:360px){html.practical-journal body.journal-day-mode .pixel-page .pixel-main-grid{padding:17px 12px 22px 22px}html.practical-journal .weather-compact{padding:12px 11px 0}}
+
+/* Photo-led opener: weather is a small adjacent piece of stationery. */
+html.practical-journal .journal-day-hero{display:grid;grid-template-columns:minmax(0,420px) 142px;gap:16px;align-items:center;justify-content:center;min-width:0;margin:0 0 20px}
+html.practical-journal .journal-day-hero .warm-collage{grid-area:1/1;max-width:420px;width:calc(100% - 10px);margin:8px auto 6px}
+html.practical-journal .journal-day-hero .weather-compact{grid-area:1/2;position:relative;min-width:0;margin:0;padding:10px 10px 0;background:#fff1bf;border:1px solid #c6a15d;border-radius:3px 7px 5px 4px;box-shadow:2px 3px 0 #d7bb843d}
+html.practical-journal .journal-day-hero .weather-compact:before{content:'';display:block;position:absolute;left:32%;top:-6px;width:35%;height:11px;background:#d8a59ba3;transform:rotate(-5deg);pointer-events:none}
+html.practical-journal .journal-day-hero .weather-heading-visible{min-height:18px;gap:0}
+html.practical-journal .journal-day-hero .weather-heading-visible h3{font:700 12px/1.5 -apple-system,sans-serif;color:#705126}
+html.practical-journal .journal-day-hero .weather-heading-visible>button{display:none}
+html.practical-journal .journal-day-hero .weather-overview{display:block;margin:5px 0 7px}
+html.practical-journal .journal-day-hero .weather-overview-icon{position:absolute;right:9px;top:7px;font-size:23px;line-height:1}
+html.practical-journal .journal-day-hero .weather-temperature{font-size:21px;line-height:1.4;color:#5e482d;white-space:nowrap;letter-spacing:-.5px}
+html.practical-journal .journal-day-hero .weather-description{font-size:12px;line-height:1.5;color:#705537;margin-top:2px;overflow-wrap:anywhere}
+html.practical-journal .journal-day-hero .weather-state{font-size:10px;line-height:1.5;padding:1px 4px;background:#ead6a1;color:#674b24;margin-top:4px}
+html.practical-journal .journal-day-hero .weather-outfit-visible{border-color:#d7bc84;padding:7px 0 5px}
+html.practical-journal .journal-day-hero .weather-outfit-visible>b{font-size:11px;color:#705537}
+html.practical-journal .journal-day-hero .weather-outfit-visible small{font-size:10px;color:#7c6543}
+html.practical-journal .journal-day-hero .weather-outfit-visible p{font-size:12px;line-height:1.6;margin:3px 0 0;color:#654c2d}
+html.practical-journal .journal-day-hero .weather-details{border-color:#d7bc84}
+html.practical-journal .journal-day-hero .weather-details>summary{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:6px 0;font-size:11px;color:#77562e}
+html.practical-journal .journal-day-hero .weather-details>summary:after{content:'＋';margin-left:auto;font-size:13px}
+html.practical-journal .journal-day-hero .weather-details[open]>summary:after{content:'−'}
+html.practical-journal .journal-day-hero .weather-compact:has(.weather-details[open]){grid-area:2/1/3/-1;margin-top:2px;padding:14px 16px 0}
+html.practical-journal .journal-day-hero .weather-compact:has(.weather-details[open]) .weather-outfit-visible{padding:7px 0}
+html.practical-journal .journal-day-hero .weather-expanded{font-size:14px}
+html.practical-journal .journal-day-hero+.pixel-day-heading{margin-top:4px}
+@media(max-width:700px){
+ html.practical-journal .journal-day-hero{grid-template-columns:repeat(12,minmax(0,1fr));gap:0;align-items:start;margin-bottom:16px}
+ html.practical-journal .journal-day-hero .warm-collage{grid-area:1/1/2/-1;height:322px;min-height:322px;width:calc(100% - 12px);margin:8px auto 0}
+ html.practical-journal .journal-day-hero .warm-collage figure:first-child{width:48%;height:148px;left:1%;top:12px}
+ html.practical-journal .journal-day-hero .warm-collage figure:nth-child(2){width:45%;height:130px;right:0;top:8px}
+ html.practical-journal .journal-day-hero .warm-collage figure:nth-child(3){width:48%;height:133px;left:3%;top:174px}
+ html.practical-journal .journal-day-hero .warm-collage .collage-postmark{width:40px;height:40px;right:auto;left:45%;bottom:4px;font-size:5px}
+ html.practical-journal .journal-day-hero .warm-collage .collage-postmark b{font-size:7px}
+ html.practical-journal .journal-day-hero .warm-collage .collage-flower{left:7%;bottom:-20px}
+ html.practical-journal .journal-day-hero .weather-compact{grid-area:1/8/2/-1;margin:158px 0 0 5px;padding:9px 8px 0}
+ html.practical-journal .journal-day-hero .weather-temperature{font-size:20px}
+ html.practical-journal .journal-day-hero .warm-collage:has(figure:nth-child(2):last-of-type) figure:first-child{width:54%;height:157px}
+ html.practical-journal .journal-day-hero .warm-collage:has(figure:nth-child(2):last-of-type) figure:nth-child(2){left:3%;right:auto;top:176px;width:48%;height:130px;transform:rotate(5deg)}
+ html.practical-journal .journal-day-hero .warm-collage:has(figure:nth-child(2):last-of-type) .collage-postmark{right:1%;left:auto;top:36px;bottom:auto}
+ html.practical-journal .journal-day-hero .weather-compact:has(.weather-details[open]){grid-area:2/1/3/-1;margin:10px 0 0}
+}
+@media(max-width:360px){
+ html.practical-journal .journal-day-hero .weather-temperature{font-size:18px;letter-spacing:-.5px}
+ html.practical-journal .journal-day-hero .weather-heading-visible h3{font-size:11px}
+ html.practical-journal .journal-day-hero .weather-overview-icon{font-size:20px;right:6px}
+ html.practical-journal .journal-day-hero .weather-outfit-visible p{font-size:11px}
+}
+/* Paired meal choices: two restaurants per meal, one picked per device. */
+.dotted-journal .meal-pair,.dotted-journal .snack-strip{margin:18px 0 24px}
+.dotted-journal .meal-pair-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px dashed #d7b48e;padding:0 2px 7px;margin-bottom:12px}
+.dotted-journal .meal-pair-head b{font:600 21px/1.4 var(--hand);color:#6b4228}
+.dotted-journal .meal-pair-head span{font-size:12px;color:#7b4d2b;background:#ffedc1;border-radius:20px;padding:3px 10px}
+.dotted-journal .food-meta b.tier-a{background:#f6c3c0;border-color:#a65a55;color:#6b2c28}
+.dotted-journal .food-meta b.tier-b{background:#cfe2b4;border-color:#5f7f44;color:#36501f}
+.dotted-journal .food-card{transition:opacity .2s ease,transform .2s ease}
+.dotted-journal .food-card.is-picked{outline:3px solid #426b36;outline-offset:2px}
+.dotted-journal .food-card.is-other{opacity:.72}
+.dotted-journal .food-actions .food-pick{background:#fff9e9}
+.dotted-journal .food-actions .food-pick[aria-pressed="true"]{background:#426b36;border-color:#2f4d26;color:#fff;font-weight:700}
+.dotted-journal .image-missing-label.always{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:8px;text-align:center;color:#7b4d2b}
+.dotted-journal .snack-strip ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dotted-journal .snack-strip li{background:#fff9e9;border:1.5px solid #b99d7e;border-radius:8px;padding:12px 14px}
+.dotted-journal .snack-strip li>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dotted-journal .snack-strip li b{font-size:16px;color:#6b4228}
+.dotted-journal .snack-strip li span{font-size:12px;color:#7b4d2b;white-space:nowrap}
+.dotted-journal .snack-strip li p{font:13px/1.75 -apple-system,sans-serif;color:#684d36;margin:6px 0}
+.dotted-journal .snack-strip .food-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dotted-journal .snack-strip li.snack-with-photo{display:grid;grid-template-columns:112px minmax(0,1fr);gap:15px;align-items:start}
+.dotted-journal .snack-copy,.dotted-journal .idea-copy{min-width:0}
+.dotted-journal .snack-heading{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline;justify-content:space-between}
+.dotted-journal .snack-strip .snack-heading span{white-space:normal}
+.dotted-journal .journal-reference-photo{min-width:0;margin:2px 0 0;padding:4px 4px 0;background:#fffcf5;border:1px solid #d4c5ac;box-shadow:1px 2px 3px #66513b12}
+.dotted-journal .journal-reference-photo>a{display:block;position:relative;aspect-ratio:4/3;background:#f4eedf;overflow:hidden}
+.dotted-journal .journal-reference-photo img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
+.dotted-journal .journal-reference-photo figcaption{padding:5px 2px;font:10px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;text-align:center;overflow-wrap:anywhere}
+.dotted-journal .journal-reference-photo figcaption a{color:#75624b;text-decoration:none}
+.dotted-journal .reference-photo-fallback{display:none}
+.dotted-journal .photo-unavailable .reference-photo-fallback{display:grid;position:absolute;inset:0;place-items:center;font-size:12px}
+.dotted-journal .ideas-list{grid-template-columns:1fr}
+.dotted-journal .ideas-list .idea-with-photo{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px}
+.dotted-journal .idea-with-photo .journal-reference-photo>a{aspect-ratio:3/2}
+@media(max-width:600px){
+  .dotted-journal .snack-strip li.snack-with-photo{grid-template-columns:90px minmax(0,1fr);gap:12px;padding:12px}
+  .dotted-journal .snack-heading{display:block}
+  .dotted-journal .snack-heading b,.dotted-journal .snack-heading span{display:block}
+  .dotted-journal .ideas-list .idea-with-photo{grid-template-columns:1fr;gap:12px}
+  .dotted-journal .idea-with-photo .journal-reference-photo{width:100%;max-width:360px;box-sizing:border-box}
+  .dotted-journal .idea-with-photo .journal-reference-photo>a{aspect-ratio:16/9}
+}
+@media(max-width:360px){.dotted-journal .snack-strip li.snack-with-photo{grid-template-columns:74px minmax(0,1fr);gap:9px;padding:10px}}
+@media (prefers-reduced-motion:reduce){.dotted-journal .food-card{transition:none}}
+.dotted-journal .food-actions .food-pick:disabled{background:#eee3d2;color:#8a7766;border-style:dashed;cursor:not-allowed}
+
+/* Larger photos remain readable on a phone; the weather note keeps its small footprint. */
+html.practical-journal .journal-day-hero{grid-template-columns:minmax(0,1fr) 128px;gap:14px}
+html.practical-journal .journal-day-hero .warm-collage{max-width:520px;height:365px;min-height:365px}
+html.practical-journal .journal-day-hero .warm-collage figure:first-child{width:54%;height:205px;left:0;top:10px}
+html.practical-journal .journal-day-hero .warm-collage figure:nth-child(2){width:49%;height:185px;right:0;top:0}
+html.practical-journal .journal-day-hero .warm-collage figure:nth-child(3){width:58%;height:185px;left:22%;top:174px}
+html.practical-journal .food-card-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+html.practical-journal .food-card{display:block;padding:0;border:2px solid #77543d;box-shadow:3px 4px 0 #d5b58e}
+html.practical-journal .food-card .food-image{display:block;width:100%;height:clamp(205px,50vw,285px);border-radius:0;border-bottom:2px solid #77543d;position:relative}
+html.practical-journal .food-image img{width:100%;height:100%;object-fit:cover;display:block}
+html.practical-journal .food-card .food-body{padding:16px 18px}
+html.practical-journal .food-card.is-other{opacity:1}
+html.practical-journal .food-card .food-image.photo-unavailable{height:130px;background:#f5e8ce}
+@media(max-width:700px){
+ html.practical-journal .journal-day-hero{grid-template-columns:repeat(12,minmax(0,1fr));gap:0}
+ html.practical-journal .journal-day-hero .warm-collage{height:420px;min-height:420px;width:calc(100% - 6px)}
+ html.practical-journal .journal-day-hero .warm-collage figure:first-child{width:53%;height:186px;left:0;top:10px}
+ html.practical-journal .journal-day-hero .warm-collage figure:nth-child(2){width:49%;height:175px;right:0;top:3px}
+ html.practical-journal .journal-day-hero .warm-collage figure:nth-child(3){width:55%;height:180px;left:0;top:222px}
+ html.practical-journal .journal-day-hero .weather-compact{grid-area:1/8/2/-1;margin:216px 0 0 8px}
+ html.practical-journal .journal-day-hero .warm-collage:has(figure:nth-child(2):last-of-type) figure:first-child{width:65%;height:220px}
+ html.practical-journal .journal-day-hero .warm-collage:has(figure:nth-child(2):last-of-type) figure:nth-child(2){width:53%;height:175px;left:1%;top:240px;right:auto}
+ html.practical-journal .journal-day-hero .warm-collage:has(figure:nth-child(2):last-of-type) .collage-postmark{top:48px}
+ html.practical-journal .journal-day-hero .warm-collage .collage-postmark{left:43%;bottom:0}
+ html.practical-journal .journal-day-hero .weather-compact:has(.weather-details[open]){grid-area:2/1/3/-1;margin:14px 0 0}
+ html.practical-journal .food-card .food-body{padding:14px}
+}
+@media(max-width:700px){html.practical-journal .journal-day-hero .warm-collage:has(figure:nth-child(2):last-of-type) figure:first-child{height:195px;top:0}}
+
+/* December 7: four taped photos, with couple stickers in the timeline's paper margin. */
+html.practical-journal #day-6 .journal-day-hero{align-items:start;margin-bottom:12px}
+html.practical-journal #day-6 .warm-collage.kimono-collage{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px;align-items:start;width:100%;max-width:520px;height:auto!important;min-height:0!important;margin:8px auto 4px;padding:6px 3px 4px!important}
+html.practical-journal #day-6 .kimono-collage>figure{position:relative!important;inset:auto!important;grid-column:span 3;width:auto!important;max-width:none;height:auto!important;min-height:0;min-width:0;margin:0!important;align-self:start;transform:rotate(-2deg)}
+html.practical-journal #day-6 .kimono-collage>figure:nth-of-type(2){transform:rotate(2deg)}
+html.practical-journal #day-6 .kimono-collage>figure:nth-of-type(3){grid-column:span 3;transform:rotate(-2deg)}
+html.practical-journal #day-6 .kimono-collage>figure.kimono-day-portrait{grid-column:span 3;transform:rotate(1deg)}
+html.practical-journal #day-6 .kimono-collage>figure>button,html.practical-journal #day-6 .kimono-photo-link{display:block;width:100%;height:auto;margin:0;padding:5px 5px 6px;border:0;background:#fffdf6;color:inherit;text-decoration:none}
+html.practical-journal #day-6 .kimono-collage img{display:block;width:100%;height:auto!important;aspect-ratio:3/2;object-fit:cover}
+html.practical-journal #day-6 .kimono-day-portrait img{aspect-ratio:3/2;object-fit:contain;filter:none}
+html.practical-journal #day-6 .kimono-collage figcaption{font-size:14px;line-height:1.25;margin:6px 0 0}
+html.practical-journal #day-6 .kimono-collage figcaption small{font-size:12px;line-height:1.2}
+html.practical-journal #day-6 .kimono-photo-link:focus-visible{outline:2px solid #75543c;outline-offset:3px}
+html.practical-journal #day-6 .kimono-day-portrait>i{background:#cab3ddd9;border-color:#967fa880;transform:rotate(-3deg)}
+html.practical-journal #day-6 .kimono-collage .collage-postmark{inset:-16px -4px auto auto;width:36px;height:36px;font-size:5px}
+html.practical-journal #day-6 .kimono-collage .collage-postmark b{font-size:7px}
+html.practical-journal #day-6 .kimono-collage .collage-flower{inset:-10px auto auto -4px}
+html.practical-journal #day-6 .kimono-collage .collage-flower .px-icon{width:26px;height:26px}
+html.practical-journal #day-6 .kimono-timeline-layout{--kimono-gutter:136px;--kimono-sticker-size:180px;position:relative;min-width:0;padding-right:var(--kimono-gutter);isolation:isolate}
+html.practical-journal #day-6 .kimono-timeline-layout>ol{position:relative;z-index:1;min-width:0;margin:20px 0 0}
+html.practical-journal #day-6 .kimono-timeline-stickers{position:absolute;inset:16px 0 12px auto;width:var(--kimono-gutter);display:flex;flex-direction:column;align-items:center;justify-content:space-around;gap:36px;overflow:hidden;pointer-events:none;z-index:0}
+html.practical-journal #day-6 .kimono-timeline-stickers>img{display:block;flex:none;width:var(--kimono-sticker-size);max-width:none;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 1px #77543d18);user-select:none}
+html.practical-journal #day-6 .kimono-sticker--young{transform:rotate(-3deg)}
+html.practical-journal #day-6 .kimono-sticker--parents{transform:rotate(3deg)}
+@media(min-width:701px){
+ html.practical-journal #day-6 .journal-day-hero{grid-template-columns:minmax(0,520px) 128px;gap:18px;justify-content:center}
+}
+@media(max-width:700px){
+ html.practical-journal #day-6 .warm-collage.kimono-collage{grid-area:1/1/2/-1;width:calc(100% - 8px);max-width:520px;gap:8px 6px;margin:8px auto 4px;padding:6px 3px 4px!important}
+ html.practical-journal #day-6 .kimono-collage>figure>button,html.practical-journal #day-6 .kimono-photo-link{padding:5px 5px 6px}
+ html.practical-journal #day-6 .kimono-collage figcaption{font-size:12px;line-height:1.3}
+ html.practical-journal #day-6 .kimono-collage figcaption small{font-size:10px}
+ html.practical-journal #day-6 .kimono-collage .collage-postmark{left:auto;width:32px;height:32px}
+ html.practical-journal #day-6 .kimono-collage .collage-flower .px-icon{width:22px;height:22px}
+ html.practical-journal #day-6 .journal-day-notes{grid-area:2/1/3/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;align-self:stretch;margin:10px 0 0}
+ html.practical-journal #day-6 .journal-day-notes:has(details[open]){grid-area:2/1/3/-1;grid-template-columns:minmax(0,1fr);margin:10px 0 0}
+ html.practical-journal #day-6 .journal-day-notes .weather-compact,html.practical-journal #day-6 .journal-day-notes .compact-walking{grid-area:auto;min-width:0;width:100%;margin:0}
+ html.practical-journal #day-6 .kimono-timeline-layout{--kimono-gutter:84px;--kimono-sticker-size:112px}
+}
+@media(max-width:360px){
+ html.practical-journal #day-6 .kimono-timeline-layout{--kimono-gutter:72px;--kimono-sticker-size:96px}
+ html.practical-journal #day-6 .kimono-timeline-layout li:not(.timeline-period-label){grid-template-columns:48px minmax(0,1fr);gap:6px}
+ html.practical-journal #day-6 .kimono-timeline-layout summary{padding-left:8px;padding-right:8px}
+}
+
+/* Timeline slots without a clock time: a period word plus a small dashed tag. */
+.dotted-journal .warm-timeline .moment-clock time[data-journal-clock=loose]{font:600 15px/1.6 -apple-system,sans-serif;color:#6b462d;text-align:center}
+.dotted-journal .moment-clock time[data-journal-clock=loose]>b{display:block;font-size:15px;white-space:nowrap}
+.dotted-journal .moment-clock time[data-journal-clock=loose]>small{display:inline-block;margin-top:2px;padding:1px 6px;border:1.5px dashed #b2946c;border-radius:999px;background:var(--journal-paper);font-size:12px;line-height:1.5;font-weight:500;color:#74553f;white-space:nowrap}
+/* Pre-trip luggage tag on the cover, and the checklist it jumps to. */
+.pretrip-entry{position:relative;display:flex;align-items:baseline;gap:6px;max-width:450px;margin:14px auto 0;padding:10px 14px 10px 34px;border:2px solid var(--journal-ink);border-radius:8px 14px 14px 8px;background:#fff3c9;box-shadow:3px 3px 0 #c9a97d;color:var(--journal-ink);text-align:left;text-decoration:none;transform:rotate(.6deg)}
+.pretrip-entry:before{content:'';position:absolute;left:11px;top:50%;width:9px;height:9px;margin-top:-6.5px;border:2px solid var(--journal-ink);border-radius:50%;background:#e9cda6}
+.pretrip-entry b{font:800 28px/1 -apple-system,sans-serif;font-variant-numeric:tabular-nums;color:#b4503f}
+.pretrip-entry span{font-size:13px;white-space:nowrap}
+.pretrip-entry em{margin-left:auto;font-style:normal;font-size:14px;font-weight:600;text-align:right}
+.pretrip-entry i{font-style:normal;font-size:20px;line-height:1}
+.dotted-journal #notes{scroll-margin-top:76px}
+.checklist .checklist-group{margin:10px 0 0;padding-bottom:6px;border-bottom:1.5px dashed #b99d7e;font-size:14px;font-weight:700;color:var(--journal-ink)}
+.checklist .checklist-group:first-child{margin-top:0}
+.dotted-journal .checklist{font-size:15px;color:#5a4332}
+.dotted-journal .checklist input{width:20px;height:20px;margin-top:2px}
+.dotted-journal .pixel-day-heading h2{text-wrap:balance}
+/* No forecast yet: show December normals in a muted, clearly labelled form instead of a dash. */
+html.practical-journal .weather-temperature.is-reference{color:#8a7259}
+html.practical-journal .weather-temperature.is-reference small{display:inline-block;margin-right:4px;padding:0 5px;border:1.5px dashed #b2946c;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:0;vertical-align:3px}
+/* Desktop: the third photo sat 174px down and covered the second photo's caption; drop it below both captions. */
+@media(min-width:701px){
+ html.practical-journal .journal-day-hero .warm-collage:has(figure:nth-child(3)){height:432px;min-height:432px}
+ html.practical-journal .journal-day-hero .warm-collage figure:nth-child(3){top:236px}
+}
+/* Price tags by per-person budget band (¥ to ¥¥¥¥), replacing the old 贵价／性价比 slot colours. */
+.dotted-journal .food-meta b.price-1{background:#cfe2b4;border-color:#5f7f44;color:#36501f}
+.dotted-journal .food-meta b.price-2{background:#f3e2b3;border-color:#a3843f;color:#5c4718}
+.dotted-journal .food-meta b.price-3{background:#f8d2b4;border-color:#b06a3c;color:#6a3415}
+.dotted-journal .food-meta b.price-4{background:#f6c3c0;border-color:#a65a55;color:#6b2c28}
+/* Route fallback when Google is unreachable: three plain ticket-style links instead of a blank frame. */
+.route-no-google p{margin:6px 0 10px;font-size:15px;line-height:1.6;color:#5a4332}
+.route-other-maps{display:flex;flex-direction:column;gap:8px;margin:8px 0 10px}
+.route-other-maps a{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border:2px solid #77543d;border-radius:8px;background:#fffaf0;box-shadow:2px 3px 0 #d5b58e;color:#4b3424;text-decoration:none}
+.route-other-maps a b{flex:none;font:700 16px/1.3 -apple-system,sans-serif;white-space:nowrap}
+.route-other-maps a small{flex:1;font-size:13px;line-height:1.4;color:#7a604a}
+.route-other-maps a:after{content:'↗';flex:none;font-weight:700}
+.route-other-maps a:active{transform:translate(1px,2px);box-shadow:1px 1px 0 #d5b58e}
+.route-other-toggle{margin-top:6px;font-size:14px;color:#6b4e38}
+.route-other-toggle summary{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.map-choice.is-blocked{opacity:.55;border-style:dashed}
+/* A single glanceable walking estimate, with optional context. */
+html.practical-journal .compact-walking{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;color:#354465;scroll-margin-top:95px}
+html.practical-journal .compact-walking>summary{display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content;cursor:pointer;list-style:none;padding:0 4px}
+html.practical-journal .compact-walking>summary::-webkit-details-marker{display:none}
+html.practical-journal .compact-walking>summary::after{content:none}
+html.practical-journal .compact-walking>summary svg{width:25px;height:25px;color:#369c59;flex:none}
+html.practical-journal .compact-walking>summary strong{font:750 18px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+html.practical-journal .compact-walking>summary:focus-visible{outline:2px solid #369c59;outline-offset:4px;border-radius:6px}
+html.practical-journal .compact-walk-notes{padding:8px 4px;color:#66543f;font:13px/1.7 -apple-system,sans-serif;max-width:42em}
+html.practical-journal .compact-walk-notes p{margin:0 0 6px}
+html.practical-journal .compact-walk-notes small{font-size:12px}
+
+/* Paired sticky notes: weather first, then the minimal walking number. */
+html.practical-journal .journal-day-notes{grid-area:1/2;display:flex;flex-direction:column;gap:14px;min-width:0;align-self:start;margin-top:16px}
+html.practical-journal .journal-day-hero .journal-day-notes .weather-compact{margin:0;grid-area:auto}
+html.practical-journal .journal-day-notes .compact-walking{position:relative;background:#e5edce;border:1px solid #a5b181;border-radius:3px 7px 5px 4px;box-shadow:2px 3px 0 #a5b1812e;padding:8px 7px}
+html.practical-journal .journal-day-notes .compact-walking::before{content:'';position:absolute;left:32%;top:-6px;width:35%;height:11px;background:#d8bc88a3;transform:rotate(4deg);pointer-events:none}
+html.practical-journal .journal-day-notes .compact-walking>summary{flex-direction:column;justify-content:center;gap:3px;min-height:52px;width:100%;padding:0}
+html.practical-journal .journal-day-notes .compact-walking>summary strong{font-size:17px;white-space:nowrap}
+html.practical-journal .pixel-walk-slot:empty{display:none}
+html.practical-journal .journal-day-notes:has(details[open]){grid-area:2/1/3/-1;margin:14px 0 0}
+@media(max-width:700px){
+ html.practical-journal .journal-day-notes{grid-area:1/8/2/-1;margin:216px 0 0 8px}
+ html.practical-journal .journal-day-notes .compact-walking>summary strong{font-size:clamp(14px,4.1vw,17px)}
+}
+
+html.practical-journal .compact-walk-label{display:flex;align-items:center;justify-content:center;gap:4px;font:600 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#426b36}
+
+/* An open travel journal: two paper leaves share a stitched spine on wide screens.
+   Cream #fffaf0, ink #593b2b, sage #96bc75, blue #88bfd0,
+   ticket yellow #f9ce65 and coral #f0a294 keep the existing family stationery. */
+@media(min-width:1100px){
+ html.practical-journal body:is(.journal-day-mode,.journal-overview-mode) main{max-width:1440px;width:calc(100% - 160px);margin-left:max(124px,calc((100vw - 1440px + 110px)/2));margin-right:30px}
+ html.practical-journal body.journal-day-mode main{margin-top:86px}
+ html.practical-journal .journal-spread,
+ html.practical-journal body.journal-day-mode .pixel-page.journal-spread{position:relative;isolation:isolate;padding:0;border:1px solid #8c6949;border-radius:8px 16px 18px 8px;background:#fffaf0;height:max(490px,calc(100dvh - 178px));max-height:1100px;box-shadow:0 2px 0 #fffdf3,0 4px 0 #c7ac86,0 6px 0 #fff5df,0 8px 0 #b99870,4px 12px 20px #77503426;overflow:visible}
+ html.practical-journal .journal-spread::before{content:'';display:block;position:absolute;inset:0 auto 0 50%;width:32px;transform:translateX(-50%);border:0;background:linear-gradient(90deg,transparent,#b69d7520 25%,#7152372e 47%,#fffdf3a6 51%,#9e7e551c 58%,transparent);z-index:6;pointer-events:none}
+ html.practical-journal .journal-spread::after{content:'';display:block;position:absolute;left:calc(50% - 6px);top:-1px;bottom:auto;width:12px;height:47px;border:0;background:#ac6054;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);z-index:7;box-shadow:1px 2px 2px #74563e40;pointer-events:none}
+ html.practical-journal body.journal-day-mode .journal-spread .pixel-page-scroll{height:100%;overflow:hidden;background:none;border-radius:inherit}
+ html.practical-journal body.journal-day-mode .journal-spread .pixel-main-grid,
+ html.practical-journal .atlas-cover.journal-spread{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:none!important;gap:0;align-items:stretch;height:100%;padding:0}
+ html.practical-journal .atlas-cover.journal-spread{height:max(600px,calc(100dvh - 178px));max-height:1100px;margin-bottom:34px}
+ html.practical-journal body.journal-day-mode .atlas-cover.journal-spread{display:none!important}
+ html.practical-journal .journal-leaf{display:grid;grid-template-rows:42px minmax(0,1fr) 28px;min-height:0;min-width:0;max-height:100%;padding:0 15px;background-color:#fffaf0;background-image:radial-gradient(#c9b29666 .7px,transparent .8px);background-size:18px 18px;border-radius:8px 0 0 8px}
+ html.practical-journal .journal-leaf-right{padding-left:20px;padding-right:10px;border-radius:0 16px 16px 0;background-color:#fff9ed}
+ html.practical-journal .journal-leaf-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-bottom:1px dashed #cbb699;color:#896f51;font:14px/1.5 var(--hand)}
+ html.practical-journal .journal-leaf-heading>span:last-child{color:#bc9464;font-size:15px}
+ html.practical-journal .journal-leaf-body{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cdb797 transparent;scroll-padding-top:12px;padding:19px 17px 32px;display:flex;flex-direction:column;gap:22px}
+ html.practical-journal .journal-leaf-body:focus-visible{outline:2px dashed #7c9760;outline-offset:-4px}
+ html.practical-journal .journal-leaf-body>*{flex-shrink:0;min-width:0;max-width:100%;width:100%;grid-area:auto!important}
+ html.practical-journal .journal-leaf-folio{display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#967c60;font:10px/1.5 var(--script);letter-spacing:.02em}
+ html.practical-journal .journal-leaf-folio>span:last-child{font:12px/1.5 var(--hand)}
+ html.practical-journal .journal-leaf-left .pixel-intro{order:0}
+ html.practical-journal .journal-leaf-left .pixel-section-nav{order:1;position:static;inset:auto;padding:0;margin:0;gap:7px}
+ html.practical-journal .journal-leaf-left .pixel-timeline{order:2}
+ html.practical-journal .journal-leaf-left .pixel-foods{order:3}
+ html.practical-journal .journal-leaf-left .pixel-walk-slot{order:4}
+ html.practical-journal .journal-leaf-left .pixel-day-footer{order:5}
+ html.practical-journal .journal-leaf-right .pixel-map-panel{order:0;position:relative!important;inset:auto!important;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;align-self:stretch}
+ html.practical-journal .journal-leaf-right .practical-culture{order:1}
+ html.practical-journal .journal-leaf-right .practical-ideas{order:2}
+ html.practical-journal .journal-leaf .pixel-section-title h3{font-size:25px}
+ html.practical-journal .journal-leaf .pixel-section-title{gap:8px}
+ html.practical-journal .journal-leaf .pixel-section-title>button{font-size:12px;padding:7px 8px;min-height:40px;flex-shrink:0}
+ html.practical-journal .journal-leaf .pixel-section-nav button{font-size:13px;padding:8px 4px;gap:4px}
+ html.practical-journal .journal-leaf .pixel-day-heading{margin-top:10px;min-height:90px;gap:12px;padding-right:30px}
+ html.practical-journal .journal-leaf .pixel-day-heading h2{font-size:30px;line-height:1.35}
+ html.practical-journal .journal-leaf .pixel-day-heading>div>p{font-size:11px}
+ html.practical-journal .journal-leaf .pixel-day-heading>div>span{font-size:13px}
+ html.practical-journal .journal-leaf .pixel-date{flex-shrink:0;width:53px}
+ html.practical-journal .journal-leaf .journal-day-hero{grid-template-columns:minmax(0,1fr) 114px;gap:10px;margin-bottom:12px;align-items:start}
+ html.practical-journal .journal-leaf .journal-day-hero .warm-collage{height:290px;min-height:290px;max-width:400px;margin-top:0}
+ html.practical-journal .journal-leaf .journal-day-hero .warm-collage:has(figure:nth-child(3)){height:290px;min-height:290px}
+ html.practical-journal .journal-leaf .journal-day-hero .warm-collage figure:first-child{width:58%;height:148px;left:0;top:9px}
+ html.practical-journal .journal-leaf .journal-day-hero .warm-collage figure:nth-child(2){width:49%;height:139px;right:0;left:auto;top:4px}
+ html.practical-journal .journal-leaf .journal-day-hero .warm-collage figure:nth-child(3){width:61%;height:139px;left:19%;top:152px}
+ html.practical-journal .journal-leaf .journal-day-hero .warm-collage:has(figure:nth-child(2):last-of-type) figure:first-child{width:64%;height:178px}
+ html.practical-journal .journal-leaf .journal-day-hero .warm-collage:has(figure:nth-child(2):last-of-type) figure:nth-child(2){width:58%;height:134px;left:24%;right:auto;top:156px}
+ html.practical-journal .journal-leaf .warm-collage figcaption b{font-size:13px}
+ html.practical-journal .journal-leaf .warm-collage figcaption small{font-size:10px}
+ html.practical-journal .journal-leaf .journal-day-notes{margin-top:8px;gap:12px}
+ html.practical-journal .journal-leaf .journal-day-notes:has(details[open]){grid-area:2/1/3/-1}
+ html.practical-journal .journal-leaf .weather-temperature{font-size:19px}
+ html.practical-journal .journal-leaf .weather-outfit-visible p{font-size:11px}
+ html.practical-journal .journal-leaf .weather-outfit-visible small{display:none}
+ html.practical-journal .journal-leaf .compact-walking>summary strong{font-size:16px}
+ html.practical-journal .journal-leaf .collage-postmark{width:47px;height:47px;font-size:7px;right:0;bottom:0}
+ html.practical-journal .journal-leaf .pixel-map{height:clamp(300px,36vh,440px)!important;min-height:300px!important;margin-top:14px}
+ html.practical-journal .journal-leaf .route-scope-switch [role=group]{flex-wrap:wrap;gap:5px}
+ html.practical-journal .journal-leaf .route-scope-switch button{font-size:12px;padding:8px 9px;min-height:44px}
+ html.practical-journal .journal-leaf .route-profile-buttons button{font-size:12px;padding:8px 7px}
+ html.practical-journal .journal-leaf .food-card .food-image{height:190px}
+ html.practical-journal .journal-leaf .food-card .food-body{padding:15px}
+ html.practical-journal .journal-leaf .warm-timeline .moment-clock{width:72px}
+ html.practical-journal .journal-leaf .warm-timeline summary b{font-size:15px}
+ html.practical-journal .atlas-cover.journal-spread .atlas-cover-heading{padding:4px 0 0;text-align:center}
+ html.practical-journal .atlas-cover.journal-spread h1{font-size:43px;letter-spacing:.02em;margin:15px 0 8px}
+ html.practical-journal .atlas-cover.journal-spread .atlas-kicker{font-size:10px}
+ html.practical-journal .atlas-cover.journal-spread .atlas-subtitle{font-size:18px}
+ html.practical-journal .atlas-cover.journal-spread .atlas-cover-ticket{padding:10px 15px}
+ html.practical-journal .atlas-cover.journal-spread .pretrip-entry{padding:8px 10px 8px 29px;gap:5px}
+ html.practical-journal .atlas-cover.journal-spread .pretrip-entry b{font-size:24px}
+ html.practical-journal .atlas-cover.journal-spread .pretrip-entry em{font-size:12px}
+ html.practical-journal .atlas-cover.journal-spread .pretrip-entry span{font-size:12px}
+ html.practical-journal .journal-cover-photos{position:relative;height:213px;margin:8px 4px 0}
+ html.practical-journal .journal-cover-photos button{position:absolute;left:0;top:10px;width:42%;padding:6px 6px 8px;border:1px solid #d4bfa1;border-radius:2px;background:#fffdf4;box-shadow:1px 3px 7px #67503724;transform:rotate(-7deg)}
+ html.practical-journal .journal-cover-photos button:nth-child(2){left:29%;top:34px;transform:rotate(7deg);z-index:2}
+ html.practical-journal .journal-cover-photos button:nth-child(3){left:58%;top:0;transform:rotate(-3deg)}
+ html.practical-journal .journal-cover-photos button::before{content:'';position:absolute;top:-6px;left:29%;width:44%;height:13px;background:#e9c9798c;transform:rotate(3deg)}
+ html.practical-journal .journal-cover-photos img{width:100%;height:124px;object-fit:cover;display:block}
+ html.practical-journal .journal-cover-photos span{display:block;font:15px/1.6 var(--hand);margin-top:7px;color:#6b4b32;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html.practical-journal .journal-cover-note{display:flex;align-items:center;justify-content:center;gap:12px;font:16px/1.6 var(--hand);color:#896f51;margin:0 0 19px}
+ html.practical-journal .journal-cover-note span{color:#ac6054;font-size:24px}
+ html.practical-journal .journal-contents{border-top:1px dashed #bca482}
+ html.practical-journal .journal-contents button{display:flex;width:100%;align-items:center;gap:14px;min-height:45px;padding:8px 5px;border:0;border-bottom:1px dashed #d4c0a4;background:none;text-align:left;color:#634932;font:16px/1.5 var(--hand)}
+ html.practical-journal .journal-contents time{color:#9c634e;font:13px/1.5 system-ui;font-variant-numeric:tabular-nums}
+ html.practical-journal .journal-contents small{margin-left:auto;font:12px/1.5 var(--hand);color:#91775d}
+ html.practical-journal .journal-contents button:hover{background:#f4e5c566}
+ html.practical-journal .journal-leaf .story-view-switch{margin:0;gap:5px}
+ html.practical-journal .journal-leaf .story-view-switch button{flex:1;padding:8px 5px;font-size:12px}
+ html.practical-journal .journal-leaf .story-chapters{grid-template-columns:minmax(0,1fr);gap:24px}
+ html.practical-journal .journal-leaf .story-map-board{padding:12px 12px 30px}
+ html.practical-journal .journal-leaf .story-board-greeting{display:none}
+ html.practical-journal .journal-leaf .story-day{padding:18px 15px}
+ html.practical-journal .journal-leaf .story-day-heading h2{font-size:25px}
+ html.practical-journal .journal-leaf .atlas-home:not([data-story-mode=journal]) .atlas-canvas{height:clamp(340px,49vh,620px);min-height:340px}
+ html.practical-journal .journal-leaf .atlas-region-tabs{flex-wrap:wrap;gap:5px}
+ html.practical-journal .journal-leaf .atlas-region-tabs button{padding:7px 9px;font-size:12px;min-width:70px}
+ html.practical-journal .journal-leaf .atlas-region-tabs button small{font-size:10px}
+ html.practical-journal .journal-leaf .flight-canvas{height:clamp(300px,40vh,470px)}
+}
+
+/* Daily family memories: equal Polaroids and transparent art in the paper margin. */
+html.practical-journal .has-day-art .journal-day-hero{align-items:start;margin-bottom:12px}
+html.practical-journal .has-day-art .warm-collage.day-art-collage{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px;align-items:start;width:100%;max-width:520px;height:auto!important;min-height:0!important;margin:8px auto 4px;padding:6px 3px 4px!important}
+html.practical-journal .has-day-art .day-art-collage>figure{position:relative!important;inset:auto!important;grid-column:span 2;width:auto!important;max-width:none;height:auto!important;min-height:0;min-width:0;margin:0!important;align-self:start;transform:rotate(-2deg)}
+html.practical-journal .has-day-art .day-art-collage>figure:nth-of-type(2){transform:rotate(2deg)}
+html.practical-journal .has-day-art .day-art-collage>figure.day-art-portrait{transform:rotate(1deg)}
+html.practical-journal .has-day-art .day-art-collage--three>figure:last-of-type{grid-column:2 / span 2}
+html.practical-journal .has-day-art .day-art-collage>figure>button,html.practical-journal .has-day-art .day-art-photo-link{display:block;width:100%;height:auto;margin:0;padding:5px 5px 6px;border:0;background:#fffdf6;color:inherit;text-decoration:none}
+html.practical-journal .has-day-art .day-art-collage img{display:block;width:100%;height:auto!important;aspect-ratio:3/2;object-fit:cover}
+html.practical-journal .has-day-art .day-art-portrait img{object-fit:contain;filter:none}
+html.practical-journal .has-day-art .day-art-collage figcaption{font-size:14px;line-height:1.25;margin:6px 0 0}
+html.practical-journal .has-day-art .day-art-collage figcaption small{font-size:12px;line-height:1.2}
+html.practical-journal .has-day-art .day-art-photo-link:focus-visible{outline:2px solid #75543c;outline-offset:3px}
+html.practical-journal .has-day-art .day-art-portrait>i{background:#c5d9b5d9;border-color:#91a38180;transform:rotate(-3deg)}
+html.practical-journal .has-day-art .day-art-collage .collage-postmark{inset:-16px -4px auto auto;width:36px;height:36px;font-size:5px}
+html.practical-journal .has-day-art .day-art-collage .collage-postmark b{font-size:7px}
+html.practical-journal .has-day-art .day-art-collage .collage-flower{inset:-10px auto auto -4px}
+html.practical-journal .has-day-art .day-art-collage .collage-flower .px-icon{width:26px;height:26px}
+html.practical-journal .has-day-art .day-art-timeline-layout{--day-art-gutter:136px;position:relative;min-width:0;padding-right:var(--day-art-gutter);isolation:isolate}
+html.practical-journal .has-day-art .day-art-timeline-layout>ol{position:relative;z-index:1;min-width:0;margin:20px 0 0}
+html.practical-journal .has-day-art .day-art-stickers{position:absolute;inset:18px 0 18px auto;width:var(--day-art-gutter);display:grid;grid-template-rows:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:24px;pointer-events:none;z-index:0}
+html.practical-journal .has-day-art .day-art-stickers>img{display:block;width:calc(var(--day-art-gutter) - 16px);max-width:100%;max-height:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 1px #77543d18);user-select:none}
+html.practical-journal .has-day-art .day-art-sticker--characters{transform:rotate(-3deg)}
+html.practical-journal .has-day-art .day-art-sticker--landmark{transform:rotate(3deg)}
+html.practical-journal .has-day-art .day-art-sticker--food{transform:rotate(-2deg)}
+@media(min-width:701px){
+ html.practical-journal .has-day-art .journal-day-hero{grid-template-columns:minmax(0,520px) 128px;gap:18px;justify-content:center}
+}
+
+/* Small cutouts placed by hand in the timeline margin. */
+html.practical-journal .has-day-art .day-art-stickers,
+html.practical-journal #day-6 .kimono-timeline-stickers{display:block;inset:0 0 0 auto;overflow:visible}
+html.practical-journal .journal-scrap{position:absolute;display:block;top:var(--scrap-y,20%);left:var(--scrap-x,0);width:var(--scrap-width,94%);transform:translateY(-50%) rotate(var(--scrap-angle,-5deg));transform-origin:center;isolation:isolate}
+html.practical-journal .journal-scrap>img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1;object-fit:contain;transform:none!important;filter:drop-shadow(1px 2px 1px #79563822);user-select:none}
+html.practical-journal .journal-scrap--characters{--scrap-y:var(--portrait-position,17%);--scrap-x:5%;--scrap-width:94%;--scrap-angle:var(--portrait-angle,-5deg)}
+html.practical-journal .journal-scrap--landmark{--scrap-y:var(--landmark-position,52%);--scrap-x:15%;--scrap-width:80%;--scrap-angle:7deg}
+html.practical-journal .journal-scrap--food{--scrap-y:var(--food-position,82%);--scrap-x:6%;--scrap-width:76%;--scrap-angle:-8deg}
+html.practical-journal .journal-scrap--landmark:before{content:"";position:absolute;z-index:1;left:23%;top:3%;width:37%;height:9px;background:repeating-linear-gradient(90deg,#d8bd8199 0 3px,#ecd9ad99 3px 6px);border:1px solid #ac8c5140;transform:rotate(-14deg);box-shadow:0 1px 1px #79563812}
+html.practical-journal #day-1{--portrait-position:29%;--landmark-position:62%;--food-position:87%;--portrait-angle:-6deg}
+html.practical-journal #day-2{--portrait-position:14%;--landmark-position:43%;--food-position:77%;--portrait-angle:5deg}
+html.practical-journal #day-3{--portrait-position:43%;--landmark-position:76%;--food-position:16%;--portrait-angle:-4deg}
+html.practical-journal #day-4{--portrait-position:22%;--landmark-position:53%;--food-position:83%;--portrait-angle:6deg}
+html.practical-journal #day-5{--portrait-position:16%;--landmark-position:46%;--food-position:79%;--portrait-angle:-5deg}
+html.practical-journal #day-7{--portrait-position:78%;--landmark-position:18%;--food-position:48%;--portrait-angle:4deg}
+html.practical-journal .journal-scrap--young{--scrap-y:24%;--scrap-x:5%;--scrap-width:94%;--scrap-angle:-6deg}
+html.practical-journal .journal-scrap--parents{--scrap-y:70%;--scrap-x:9%;--scrap-width:88%;--scrap-angle:5deg}
+@media(max-width:700px){
+ html.practical-journal .has-day-art .warm-collage.day-art-collage{grid-area:1/1/2/-1;width:calc(100% - 8px);max-width:520px}
+ html.practical-journal .has-day-art .day-art-collage figcaption{font-size:12px;line-height:1.3}
+ html.practical-journal .has-day-art .day-art-collage figcaption small{font-size:10px}
+ html.practical-journal .has-day-art .day-art-collage .collage-postmark{width:32px;height:32px}
+ html.practical-journal .has-day-art .day-art-collage .collage-flower .px-icon{width:22px;height:22px}
+ html.practical-journal .has-day-art .journal-day-notes{grid-area:2/1/3/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;align-self:stretch;margin:10px 0 0}
+ html.practical-journal .has-day-art .journal-day-notes:has(details[open]){grid-area:2/1/3/-1;grid-template-columns:minmax(0,1fr);margin:10px 0 0}
+ html.practical-journal .has-day-art .journal-day-notes .weather-compact,html.practical-journal .has-day-art .journal-day-notes .compact-walking{grid-area:auto;min-width:0;width:100%;margin:0}
+ html.practical-journal .has-day-art .day-art-timeline-layout{--day-art-gutter:84px}
+ html.practical-journal .has-day-art .day-art-stickers{gap:18px}
+}
+@media(max-width:360px){
+ html.practical-journal .has-day-art .day-art-timeline-layout{--day-art-gutter:72px}
+ html.practical-journal .has-day-art .day-art-timeline-layout li:not(.timeline-period-label){grid-template-columns:48px minmax(0,1fr);gap:6px}
+ html.practical-journal .has-day-art .day-art-timeline-layout summary{padding-left:8px;padding-right:8px}
+}
+
+/* Give the Polaroids the full width of a paper leaf in the open-book layout. */
+@media(min-width:1100px){
+ html.practical-journal .journal-spread:is(.has-day-art,#day-6) .journal-day-hero{grid-template-columns:minmax(0,1fr);gap:10px}
+ html.practical-journal .journal-spread:is(.has-day-art,#day-6) .journal-day-hero .warm-collage{grid-area:1/1/2/-1;width:calc(100% - 8px);max-width:520px;margin:8px auto 4px}
+ html.practical-journal .journal-spread:is(.has-day-art,#day-6) .journal-day-notes{grid-area:2/1/3/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;align-self:stretch;margin:10px 0 0}
+ html.practical-journal .journal-spread:is(.has-day-art,#day-6) .journal-day-notes:has(details[open]){grid-template-columns:minmax(0,1fr)}
+ html.practical-journal .journal-spread:is(.has-day-art,#day-6) .journal-day-notes .weather-compact,html.practical-journal .journal-spread:is(.has-day-art,#day-6) .journal-day-notes .compact-walking{grid-area:auto;min-width:0;width:100%;margin:0}
+ html.practical-journal .journal-spread.has-day-art .day-art-timeline-layout{--day-art-gutter:92px}
+ html.practical-journal #day-6.journal-spread .kimono-timeline-layout{--kimono-gutter:92px;--kimono-sticker-size:120px}
+}

@@ -1,0 +1,1983 @@
+{
+  "schemaVersion": "journal-1",
+  "trip": {
+    "id": "fictional-kansai-demo",
+    "title": "关西手帐 · 虚构示例",
+    "start": "2030-01-03",
+    "end": "2030-01-10",
+    "timezone": "Asia/Tokyo",
+    "subtitle": "用于展示界面的虚构路线，不是真实出行计划。",
+    "budget": "示例不设个人预算",
+    "status": "虚构示例 · 不可视为已预约"
+  },
+  "travelers": [
+    {
+      "id": "demo-1",
+      "displayName": "示例旅伴 A"
+    },
+    {
+      "id": "demo-2",
+      "displayName": "示例旅伴 B"
+    }
+  ],
+  "places": {
+    "kix": {
+      "id": "kix",
+      "nameZh": "关西国际机场",
+      "nameEn": "Kansai International Airport",
+      "kind": "airport",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "虚构示例中的机场地点；不含真实航班或旅客资料。",
+      "coordinates": [
+        34.43055556,
+        135.23027778
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Kansai_International_Airport",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.kansai-airport.or.jp/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%85%B3%E8%A5%BF%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA%20Kansai%20International%20Airport",
+      "checkedAt": "2026-11-28"
+    },
+    "kyoto-station": {
+      "id": "kyoto-station",
+      "nameZh": "京都站",
+      "nameEn": "Kyoto Station",
+      "kind": "transit",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "跨城移动的起点；住京都的第一晚取决于落地时间与末班交通。",
+      "coordinates": [
+        34.98555556,
+        135.75861111
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Ky%C5%8Dto_Station",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.kyoto-station-building.co.jp/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E4%BA%AC%E9%83%BD%E7%AB%99%20Kyoto%20Station",
+      "checkedAt": "2026-11-28"
+    },
+    "monterey": {
+      "id": "monterey",
+      "nameZh": "京都蒙特利酒店",
+      "nameEn": "Hotel Monterey Kyoto",
+      "kind": "hotel",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "普通住宿候选，标准双床约22㎡。未核实1/3–6价格，不代表已符合1000–1200元预算。",
+      "coordinates": [
+        35.0077882,
+        135.7592684
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=Hotel+Monterey+Kyoto+Japan&format=json&limit=1",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.hotelmonterey.co.jp/en/kyoto/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E4%BA%AC%E9%83%BD%E8%92%99%E7%89%B9%E5%88%A9%E9%85%92%E5%BA%97%20Hotel%20Monterey%20Kyoto",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "地址检索结果，出发前核对实际入口"
+    },
+    "okamoto": {
+      "id": "okamoto",
+      "nameZh": "冈本清水店",
+      "nameEn": "Okamoto Kiyomizu",
+      "kind": "experience",
+      "status": "示例地点 · 未预约",
+      "address": "京都府京都市東山区清水2-237-1-1",
+      "description": "建议09:00换装，16:00–16:45归还；现行归还截止17:50，出发前重查。摄影须另确认，不视作包含。",
+      "coordinates": null,
+      "coordinateSource": null,
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.okamoto-kimono.com/storeinfo/kiyomizudera.html",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B42-237-1-1%20%E5%86%88%E6%9C%AC%E6%B8%85%E6%B0%B4%E5%BA%97%20Okamoto%20Kiyomizu",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "官网嵌入地图的中心位置，楼层和入口请看地址"
+    },
+    "kiyomizu": {
+      "id": "kiyomizu",
+      "nameZh": "清水寺",
+      "nameEn": "Kiyomizu-dera",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "木构舞台与东山风景。入寺时段与票价以当期官方安排为准；冬日台阶慢慢走。",
+      "coordinates": [
+        34.995,
+        135.785
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Kiyomizu-dera",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.kiyomizudera.or.jp/en/visit/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E6%B8%85%E6%B0%B4%E5%AF%BA%20Kiyomizu-dera",
+      "checkedAt": "2026-11-28"
+    },
+    "sannenzaka": {
+      "id": "sannenzaka",
+      "nameZh": "三年坂",
+      "nameEn": "Sannenzaka",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "石阶、町家和小店，不在道路中央久站拍摄。",
+      "coordinates": [
+        34.9962164,
+        135.7808343
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E4%B8%89%E5%B9%B4%E5%9D%82+%E4%BA%AC%E9%83%BD&format=json&limit=3&countrycodes=jp",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://kyoto.travel/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E4%B8%89%E5%B9%B4%E5%9D%82%20Sannenzaka",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "地址检索结果，出发前核对实际入口"
+    },
+    "ninenzaka": {
+      "id": "ninenzaka",
+      "nameZh": "二年坂",
+      "nameEn": "Ninenzaka",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "和三年坂连着逛；和服走路较慢，给试吃和休息留白。",
+      "coordinates": [
+        34.9989008,
+        135.7807793
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E4%BA%8C%E5%AF%A7%E5%9D%82+%E4%BA%AC%E9%83%BD&format=json&limit=3&countrycodes=jp",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://kyoto.travel/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E4%BA%8C%E5%B9%B4%E5%9D%82%20Ninenzaka",
+      "checkedAt": "2026-11-28"
+    },
+    "pagoda": {
+      "id": "pagoda",
+      "nameZh": "八坂塔",
+      "nameEn": "Yasaka Pagoda",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "塔与街巷是拍照主角；以公共道路和现场禁拍提示为准。",
+      "coordinates": [
+        34.99855,
+        135.77925
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Yasaka_Pagoda",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://kyoto.travel/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%85%AB%E5%9D%82%E5%A1%94%20Yasaka%20Pagoda",
+      "checkedAt": "2026-11-28"
+    },
+    "tea": {
+      "id": "tea",
+      "nameZh": "茶寮都路里 高台寺店",
+      "nameEn": "Saryo Tsujiri Kodaiji",
+      "kind": "food",
+      "status": "示例地点 · 未预约",
+      "address": "東山区 高台寺ねねの道 京・洛市「ねね」",
+      "description": "想在抹茶的暖意里歇歇脚，再去还和服。官方常规营业11:00–18:00，最后点单17:00；周四休息（节假日例外）。1月4日正月营业安排仍需复核。",
+      "coordinates": null,
+      "coordinateSource": null,
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.giontsujiri.co.jp/store/kodaiji/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8C%B6%E5%AF%AE%E9%83%BD%E8%B7%AF%E9%87%8C%20%E9%AB%98%E5%8F%B0%E5%AF%BA%E5%BA%97%20%E6%9D%B1%E5%B1%B1%E5%8C%BA%20%E9%AB%98%E5%8F%B0%E5%AF%BA%E3%81%AD%E3%81%AD%E3%81%AE%E9%81%93%20%E4%BA%AC%E3%83%BB%E6%B4%9B%E5%B8%82%E3%80%8C%E3%81%AD%E3%81%AD%E3%80%8D",
+      "checkedAt": "2026-11-28"
+    },
+    "yasaka": {
+      "id": "yasaka",
+      "nameZh": "八坂神社",
+      "nameEn": "Yasaka Shrine",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "归还和服、换回便鞋后再考虑；累了可取消，直接吃晚饭。",
+      "coordinates": [
+        35.00361111,
+        135.77861111
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Yasaka_Shrine",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.yasaka-jinja.or.jp/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE%20Yasaka%20Shrine",
+      "checkedAt": "2026-11-28"
+    },
+    "inari": {
+      "id": "inari",
+      "nameZh": "伏见稻荷大社",
+      "nameEn": "Fushimi Inari Taisha",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "以楼门与下段千本鸟居为主，不默认登顶。正月参拜人多，预留进出与拍照缓冲。",
+      "coordinates": [
+        34.96722222,
+        135.77277778
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Fushimi_Inari-taisha",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://inari.jp/access/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E4%BC%8F%E8%A7%81%E7%A8%BB%E8%8D%B7%E5%A4%A7%E7%A4%BE%20Fushimi%20Inari%20Taisha",
+      "checkedAt": "2026-11-28"
+    },
+    "nishiki": {
+      "id": "nishiki",
+      "nameZh": "锦市场",
+      "nameEn": "Nishiki Market",
+      "kind": "food",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "把午餐拆成几样小吃；各店营业独立，先问好食用位置，不边走边吃。",
+      "coordinates": [
+        35.00502778,
+        135.76613889
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Nishiki_Market",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.japan.travel/en/spot/1174/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E9%94%A6%E5%B8%82%E5%9C%BA%20Nishiki%20Market",
+      "checkedAt": "2026-11-28"
+    },
+    "teramachi": {
+      "id": "teramachi",
+      "nameZh": "寺町 · 新京极",
+      "nameEn": "Teramachi / Shinkyogoku",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "文具、杂货与商店街，给随手发现的小店留一点时间。",
+      "coordinates": [
+        35.00638889,
+        135.76688889
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Teramachi_Street",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://kyoto.travel/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%AF%BA%E7%94%BA%20%C2%B7%20%E6%96%B0%E4%BA%AC%E6%9E%81%20Teramachi%20/%20Shinkyogoku",
+      "checkedAt": "2026-11-28"
+    },
+    "kamo": {
+      "id": "kamo",
+      "nameZh": "鸭川 · 四条河岸",
+      "nameEn": "Kamo River / Shijo",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "傍晚短散步；寒冷或下雨时取消。河流照片仅作景观参考，定位需选具体入口。",
+      "coordinates": null,
+      "coordinateSource": null,
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://kyoto.travel/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E9%B8%AD%E5%B7%9D%20%C2%B7%20%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%B2%B8%20Kamo%20River%20/%20Shijo",
+      "checkedAt": "2026-11-28"
+    },
+    "pontocho": {
+      "id": "pontocho",
+      "nameZh": "先斗町",
+      "nameEn": "Pontocho",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "晚饭后走一小段公共街巷，不默认高价餐厅预约。",
+      "coordinates": [
+        35.007969,
+        135.771111
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Ponto-ch%C5%8D",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://kyoto.travel/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%85%88%E6%96%97%E7%94%BA%20Pontocho",
+      "checkedAt": "2026-11-28"
+    },
+    "arima": {
+      "id": "arima",
+      "nameZh": "有马温泉街",
+      "nameEn": "Arima Onsen",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "山间温泉小镇。到站先确认寄存行李，减轻上坡负担。",
+      "coordinates": [
+        34.79805556,
+        135.2475
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Arima_Onsen",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.arima-onsen.com/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E6%9C%89%E9%A9%AC%E6%B8%A9%E6%B3%89%E8%A1%97%20Arima%20Onsen",
+      "checkedAt": "2026-11-28"
+    },
+    "taiko": {
+      "id": "taiko",
+      "nameZh": "太阁桥",
+      "nameEn": "Taiko Bridge",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "小镇散步起点，接汤本坂；具体入口坐标待核验。",
+      "coordinates": [
+        34.7988836,
+        135.2469953
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E5%A4%AA%E9%96%A4%E6%A9%8B+%E6%9C%89%E9%A6%AC&format=json&limit=3&countrycodes=jp",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.city.kobe.lg.jp/a64051/arimasengen.html",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%A4%AA%E9%98%81%E6%A1%A5%20Taiko%20Bridge",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "地址检索结果，出发前核对实际入口"
+    },
+    "yumoto": {
+      "id": "yumoto",
+      "nameZh": "汤本坂",
+      "nameEn": "Yumotozaka",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "沿街小店与温泉馒头，边走边挑喜欢的；食物在店家指定处享用。",
+      "coordinates": [
+        34.7965211,
+        135.2485855
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E6%B9%AF%E6%9C%AC%E5%9D%82+%E6%9C%89%E9%A6%AC&format=json&limit=3&countrycodes=jp",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.city.kobe.lg.jp/a64051/arimasengen.html",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E6%B1%A4%E6%9C%AC%E5%9D%82%20Yumotozaka",
+      "checkedAt": "2026-11-28"
+    },
+    "onsenji": {
+      "id": "onsenji",
+      "nameZh": "温泉寺",
+      "nameEn": "Onsenji Arima",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "小镇寺院与坡路，不和炭酸泉源公园一起硬塞进泡汤时间。",
+      "coordinates": [
+        34.7958197,
+        135.2482248
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E6%B8%A9%E6%B3%89%E5%AF%BA+%E6%9C%89%E9%A6%AC&format=json&limit=3&countrycodes=jp",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.city.kobe.lg.jp/a64051/arimasengen.html",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E6%B8%A9%E6%B3%89%E5%AF%BA%20Onsenji%20Arima",
+      "checkedAt": "2026-11-28"
+    },
+    "koki": {
+      "id": "koki",
+      "nameZh": "汤屋之宿 康贵",
+      "nameEn": "Yuya no Yado Koki",
+      "kind": "hotel",
+      "status": "示例地点 · 未预约",
+      "address": "神戸市北区有馬町1401",
+      "description": "私汤住宿候选：现有四处银泉私汤，住客使用规则需复核。1/6房价、可订性和私汤安排未确认；不默认含餐，两人预算上限2000元。",
+      "coordinates": [
+        34.7973511,
+        135.248919
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E5%BA%B7%E8%B2%B4+%E6%9C%89%E9%A6%AC&format=json&limit=3&countrycodes=jp",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://arimaonsen-koki.com/home/facilities/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B8%E5%B8%82%E5%8C%97%E5%8C%BA%E6%9C%89%E9%A6%AC%E7%94%BA1401%20%E6%B1%A4%E5%B1%8B%E4%B9%8B%E5%AE%BF%20%E5%BA%B7%E8%B4%B5%20Yuya%20no%20Yado%20Koki",
+      "checkedAt": "2026-11-28"
+    },
+    "arima-dinner": {
+      "id": "arima-dinner",
+      "nameZh": "有马小镇晚餐",
+      "nameEn": "Dinner in Arima",
+      "kind": "food",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "店铺待选。素泊套餐需自行用餐，入住时先确认晚餐营业及最后点餐。 1月6日为周三；康贵官网列出的土山人、翠及森本晚餐有周三休业限制，不能默认营业。请酒店协助确认当天开门的餐厅，或提前备好简餐。",
+      "coordinates": null,
+      "coordinateSource": null,
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://arimaonsen-koki.com/home/sightseeing/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E6%9C%89%E9%A9%AC%E5%B0%8F%E9%95%87%E6%99%9A%E9%A4%90%20Dinner%20in%20Arima",
+      "checkedAt": "2026-11-28"
+    },
+    "umeda": {
+      "id": "umeda",
+      "nameZh": "梅田",
+      "nameEn": "Umeda",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "寄存行李后再逛；百货和地下街择一，不强加观景台。",
+      "coordinates": [
+        34.7,
+        135.497
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Umeda",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://osaka-info.jp/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E6%A2%85%E7%94%B0%20Umeda",
+      "checkedAt": "2026-11-28"
+    },
+    "nakazaki": {
+      "id": "nakazaki",
+      "nameZh": "中崎町",
+      "nameEn": "Nakazakicho",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "古着、杂货与咖啡街区。照片为车站参考；店铺未指定，正月开店情况需再核。",
+      "coordinates": [
+        34.7068,
+        135.5053
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Nakazakich%C5%8D_Station",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://osaka-info.jp/en/modelcourse/course-kimono-walk/index.html",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E4%B8%AD%E5%B4%8E%E7%94%BA%20Nakazakicho",
+      "checkedAt": "2026-11-28"
+    },
+    "cafe": {
+      "id": "cafe",
+      "nameZh": "中崎町咖啡休息",
+      "nameEn": "Nakazakicho Cafe Break",
+      "kind": "food",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "找一家营业且有座位的小店。图片为手绘甜品意象，不代表某家店的套餐。",
+      "coordinates": null,
+      "coordinateSource": null,
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E4%B8%AD%E5%B4%8E%E7%94%BA%E5%92%96%E5%95%A1%E4%BC%91%E6%81%AF%20Nakazakicho%20Cafe%20Break",
+      "checkedAt": "2026-11-28"
+    },
+    "respire": {
+      "id": "respire",
+      "nameZh": "大阪阪急呼吸酒店",
+      "nameEn": "Hotel Hankyu RESPIRE Osaka",
+      "kind": "hotel",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "大阪两晚候选；标准双床约25㎡。未核实实际日期房价，若超预算应更换后重算寄存与交通。",
+      "coordinates": [
+        34.7045871,
+        135.4960115
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=Hotel+Hankyu+RESPIRE+Osaka+Japan&format=json&limit=1",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.hankyu-hotel.com/en/hotel/respire/osaka/accommodation/standard_twin",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%A4%A7%E9%98%AA%E9%98%AA%E6%80%A5%E5%91%BC%E5%90%B8%E9%85%92%E5%BA%97%20Hotel%20Hankyu%20RESPIRE%20Osaka",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "地址检索结果，出发前核对实际入口"
+    },
+    "america": {
+      "id": "america",
+      "nameZh": "美国村",
+      "nameEn": "Amerikamura",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "古着购物主区域；店铺分别查看，不把区域定位当作店门口。",
+      "coordinates": [
+        34.672086,
+        135.49796
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Amerikamura",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://osaka-info.jp/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E7%BE%8E%E5%9B%BD%E6%9D%91%20Amerikamura",
+      "checkedAt": "2026-11-28"
+    },
+    "loweco": {
+      "id": "loweco",
+      "nameZh": "LOWECO 美国村店",
+      "nameEn": "LOWECO by JAM Amerikamura",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "大阪府大阪市中央区西心斎橋2-9-28 ビッグステップサウス 北側地下2階",
+      "description": "日常古着候选，通常11:00–20:00。1/8正月营业待确认，价格与尺码以店内为准。",
+      "coordinates": null,
+      "coordinateSource": null,
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://jamtrading.jp/f/shop-list/shop-15",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-9-28%20%E3%83%93%E3%83%83%E3%82%B0%E3%82%B9%E3%83%86%E3%83%83%E3%83%97%E3%82%B5%E3%82%A6%E3%82%B9%20%E5%8C%97%E5%81%B4%E5%9C%B0%E4%B8%8B2%E9%9A%8E%20LOWECO%20%E7%BE%8E%E5%9B%BD%E6%9D%91%E5%BA%97%20LOWECO%20by%20JAM%20Amerikamura",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "官网嵌入地图的中心位置，楼层和入口请看地址"
+    },
+    "jam": {
+      "id": "jam",
+      "nameZh": "JAM 美国村店",
+      "nameEn": "JAM Amerikamura",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "大阪府大阪市中央区西心斎橋2-9-28",
+      "description": "与LOWECO同区域的古着店；保留试衣时间，不为打卡赶店。具体当日营业需复核。",
+      "coordinates": null,
+      "coordinateSource": null,
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://jamtrading.jp/f/shop-list/shop-05",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-9-28%20JAM%20%E7%BE%8E%E5%9B%BD%E6%9D%91%E5%BA%97%20JAM%20Amerikamura",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "官网嵌入地图的中心位置，楼层和入口请看地址"
+    },
+    "horie": {
+      "id": "horie",
+      "nameZh": "堀江 · 橘子街",
+      "nameEn": "Horie / Orange Street",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "逛店和咖啡的弹性一段；试衣太开心就跳过，别把休息挤掉。",
+      "coordinates": [
+        34.6710156,
+        135.4954996
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E3%82%AA%E3%83%AC%E3%83%B3%E3%82%B8%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88+%E5%A4%A7%E9%98%AA&format=json&limit=3&countrycodes=jp",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://osaka-info.jp/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%A0%80%E6%B1%9F%20%C2%B7%20%E6%A9%98%E5%AD%90%E8%A1%97%20Horie%20/%20Orange%20Street",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "地址检索结果，出发前核对实际入口"
+    },
+    "shinsaibashi": {
+      "id": "shinsaibashi",
+      "nameZh": "心斋桥",
+      "nameEn": "Shinsaibashi",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "补逛商店街，购物清单留到出发前再整理。",
+      "coordinates": [
+        34.6725,
+        135.5
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/Shinsaibashi",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://osaka-info.jp/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%BF%83%E6%96%8B%E6%A1%A5%20Shinsaibashi",
+      "checkedAt": "2026-11-28"
+    },
+    "dotonbori": {
+      "id": "dotonbori",
+      "nameZh": "道顿堀",
+      "nameEn": "Dotonbori",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "桥边夜景与招牌；人多时收好随身物品，避开桥中央停留。",
+      "coordinates": [
+        34.668708,
+        135.501308
+      ],
+      "coordinateSource": "https://en.wikipedia.org/wiki/D%C5%8Dtonbori",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://osaka-info.jp/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E9%81%93%E9%A1%BF%E5%A0%80%20Dotonbori",
+      "checkedAt": "2026-11-28"
+    },
+    "mizuno": {
+      "id": "mizuno",
+      "nameZh": "美津の 大阪烧",
+      "nameEn": "Mizuno Okonomiyaki",
+      "kind": "food",
+      "status": "示例地点 · 未预约",
+      "address": "大阪府大阪市中央区道頓堀1-4-15",
+      "description": "晚餐候选，现行通常11:00–22:00，最后点餐21:00；正月公告待查。排队过长时改附近营业餐厅，不影响晚休。",
+      "coordinates": [
+        34.6683721,
+        135.5032203
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E7%BE%8E%E6%B4%A5%E3%81%AE+%E5%A4%A7%E9%98%AA&format=json&limit=3&countrycodes=jp",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.mizuno-osaka.com/sp/shopinfo.html",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-4-15%20%E7%BE%8E%E6%B4%A5%E3%81%AE%20%E5%A4%A7%E9%98%AA%E7%83%A7%20Mizuno%20Okonomiyaki",
+      "checkedAt": "2026-11-28"
+    },
+    "hozenji": {
+      "id": "hozenji",
+      "nameZh": "法善寺横丁",
+      "nameEn": "Hozenji Yokocho",
+      "kind": "sight",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "饭后短散步，窄巷轻声走；寺院与饮食店的规则分别遵守。",
+      "coordinates": [
+        34.6678494,
+        135.5026027
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E6%B3%95%E5%96%84%E5%AF%BA+%E5%A4%A7%E9%98%AA&format=json&limit=1",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.osaka-info.jp/en/spot/hozenji-yokocho/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81%20Hozenji%20Yokocho",
+      "checkedAt": "2026-11-28"
+    },
+    "kuromon": {
+      "id": "kuromon",
+      "nameZh": "黑门市场",
+      "nameEn": "Kuromon Ichiba",
+      "kind": "food",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "作为早餐后小吃或午餐，先看标价和份量；不必每样都买。",
+      "coordinates": [
+        34.6653277,
+        135.5069795
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=Kuromon+Ichiba+Japan&format=json&limit=1",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://kuromon.com/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E9%BB%91%E9%97%A8%E5%B8%82%E5%9C%BA%20Kuromon%20Ichiba",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "地址检索结果，出发前核对实际入口"
+    },
+    "doguya": {
+      "id": "doguya",
+      "nameZh": "千日前道具屋筋",
+      "nameEn": "Sennichimae Doguyasuji",
+      "kind": "shopping",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "餐具、厨房用品与食品模型，逛到喜欢的手信就收好。",
+      "coordinates": [
+        34.6639801,
+        135.5034923
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=Sennichimae+Doguyasuji+Japan&format=json&limit=1",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.doguyasuji.or.jp/en/how-to-enjoy/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E5%8D%83%E6%97%A5%E5%89%8D%E9%81%93%E5%85%B7%E5%B1%8B%E7%AD%8B%20Sennichimae%20Doguyasuji",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "地址检索结果，出发前核对实际入口"
+    },
+    "namba": {
+      "id": "namba",
+      "nameZh": "难波",
+      "nameEn": "Namba",
+      "kind": "transit",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "取行李并前往机场区域。站点众多，以实际列车运营商和出入口为准。",
+      "coordinates": [
+        34.6633224,
+        135.5018015
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=Namba+Japan&format=json&limit=1",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://osaka-info.jp/en/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E9%9A%BE%E6%B3%A2%20Namba",
+      "checkedAt": "2026-11-28",
+      "coordinateNote": "地址检索结果，出发前核对实际入口"
+    },
+    "nikko": {
+      "id": "nikko",
+      "nameZh": "关西机场日航酒店",
+      "nameEn": "Hotel Nikko Kansai Airport",
+      "kind": "hotel",
+      "status": "示例地点 · 未预约",
+      "address": "大阪府泉佐野市泉州空港北1",
+      "description": "返程前夜候选，连通T1和铁路站不等于直达T2。经济双床约29㎡；1/9报价待核实。",
+      "coordinates": [
+        34.4370454,
+        135.2431522
+      ],
+      "coordinateSource": "https://nominatim.openstreetmap.org/search?q=%E3%83%9B%E3%83%86%E3%83%AB%E6%97%A5%E8%88%AA%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF&format=json&limit=3&countrycodes=jp",
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://www.nikkokix.com/en/access/index.html",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%BA%9C%E6%B3%89%E4%BD%90%E9%87%8E%E5%B8%82%E6%B3%89%E5%B7%9E%E7%A9%BA%E6%B8%AF%E5%8C%971%20%E5%85%B3%E8%A5%BF%E6%9C%BA%E5%9C%BA%E6%97%A5%E8%88%AA%E9%85%92%E5%BA%97%20Hotel%20Nikko%20Kansai%20Airport",
+      "checkedAt": "2026-11-28"
+    },
+    "kyoto-cafe": {
+      "id": "kyoto-cafe",
+      "nameZh": "京都市中心咖啡休息",
+      "nameEn": "Kyoto City Cafe Break",
+      "kind": "food",
+      "status": "示例地点 · 未预约",
+      "address": "",
+      "description": "寺町／锦市场一带选实际营业、有座位的咖啡店；不折返东山，店铺待选。",
+      "coordinates": null,
+      "coordinateSource": null,
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%20%E4%B8%9C%E5%B1%B1%E6%8A%B9%E8%8C%B6%E4%BC%91%E6%81%AF%20Higashiyama%20Tea%20Break",
+      "checkedAt": "2026-11-28"
+    },
+    "chibo": {
+      "id": "chibo",
+      "nameZh": "千房 道顿堀大楼店",
+      "nameEn": "Chibo Dotonbori",
+      "kind": "food",
+      "status": "示例地点 · 未预约",
+      "address": "大阪府大阪市中央区道頓堀1-5-5 千房道頓堀ビル1～6F",
+      "description": "如果美津の排队太久，我们就换个地方坐下，分享一份热腾腾的大阪烧。官方常规11:00–23:00，最后点单22:00；当天营业和排队仍需确认。",
+      "coordinates": null,
+      "coordinateSource": null,
+      "photo": null,
+      "photoCredit": "",
+      "photoLicense": "",
+      "photoSource": "",
+      "officialUrl": "https://shop.chibo.com/detail/28/",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%8D%83%E6%88%BF%20%E9%81%93%E9%A1%BF%E5%A0%80%E5%A4%A7%E6%A5%BC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-5-5%20%E5%8D%83%E6%88%BF%E9%81%93%E9%A0%93%E5%A0%80%E3%83%93%E3%83%AB1%EF%BD%9E6F",
+      "checkedAt": "2026-11-28"
+    }
+  },
+  "days": [
+    {
+      "id": "day-1",
+      "date": "2030-01-03",
+      "title": "关西机场 · 京都",
+      "english": "ARRIVAL / KYOTO",
+      "note": "第一晚不赶景点。落地时间还不知道，先把热饭、入住和休息照顾好。",
+      "walkingEstimate": {
+        "range": "2,000–5,000",
+        "label": "规划估算 · 两人各自",
+        "method": "按步行停留密度粗估，非导航里程计算；酒店落定后重算"
+      },
+      "hotel": "京都住宿候选 · 落地时间待补",
+      "visits": [
+        {
+          "visitId": "day-1-v1",
+          "placeId": "kix",
+          "time": "示例时段",
+          "note": "仅示意机场与住宿衔接，实际时间由新旅行资料决定。",
+          "optional": false
+        },
+        {
+          "visitId": "day-1-v2",
+          "placeId": "kix",
+          "time": "示例时段",
+          "note": "仅示意机场与住宿衔接，实际时间由新旅行资料决定。",
+          "optional": false
+        },
+        {
+          "visitId": "day-1-v3",
+          "placeId": "kyoto-station",
+          "time": "示例时段",
+          "note": "仅示意机场与住宿衔接，实际时间由新旅行资料决定。",
+          "optional": false
+        },
+        {
+          "visitId": "day-1-v4",
+          "placeId": "monterey",
+          "time": "示例时段",
+          "note": "仅示意机场与住宿衔接，实际时间由新旅行资料决定。",
+          "optional": false
+        }
+      ],
+      "collage": [
+        "kix",
+        "kyoto-station"
+      ],
+      "foodChoices": [],
+      "culture": "示例行程仅供界面演示，出行前请重新核查地点与交通。",
+      "weather": {
+        "status": "超出可靠逐日预报范围",
+        "note": "出发前再看；插画中的雪景只作艺术表达。"
+      },
+      "artwork": "assets/illustrated-maps/demo-1.svg",
+      "legs": [
+        {
+          "fromVisitId": "day-1-v2",
+          "toVisitId": "day-1-v3",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-1-v3",
+          "toVisitId": "day-1-v4",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        }
+      ],
+      "hotspots": [],
+      "lodgingPlaceId": "monterey"
+    },
+    {
+      "id": "day-2",
+      "date": "2030-01-04",
+      "title": "东山 · 和服与老街",
+      "english": "KYOTO / HIGASHIYAMA",
+      "note": "想把老街和你的笑，都收进照片。",
+      "walkingEstimate": {
+        "range": "8,000–12,000",
+        "label": "规划估算 · 两人各自",
+        "method": "按步行停留密度粗估，非导航里程计算；酒店落定后重算"
+      },
+      "hotel": "京都 · 和服与摄影均未预订",
+      "visits": [
+        {
+          "visitId": "day-2-v1",
+          "placeId": "okamoto",
+          "time": "09:00–10:15",
+          "note": "选衣与换装，时段待预约。",
+          "optional": false
+        },
+        {
+          "visitId": "day-2-v2",
+          "placeId": "kiyomizu",
+          "time": "10:15–12:00",
+          "note": "寺院与舞台，不赶拍照。",
+          "optional": false
+        },
+        {
+          "visitId": "day-2-v3",
+          "placeId": "tea",
+          "time": "12:00–13:00",
+          "note": "茶歇候选示意；正餐需要另行安排。",
+          "optional": false
+        },
+        {
+          "visitId": "day-2-v4",
+          "placeId": "sannenzaka",
+          "time": "13:00–14:00",
+          "note": "三年坂慢逛。",
+          "optional": false
+        },
+        {
+          "visitId": "day-2-v5",
+          "placeId": "ninenzaka",
+          "time": "14:00–14:30",
+          "note": "二年坂小店。",
+          "optional": false
+        },
+        {
+          "visitId": "day-2-v6",
+          "placeId": "pagoda",
+          "time": "14:30–15:00",
+          "note": "只在允许拍摄的公共区域拍照。",
+          "optional": false
+        },
+        {
+          "visitId": "day-2-v7",
+          "placeId": "tea",
+          "time": "15:00–15:45",
+          "note": "甜品与热茶休息。",
+          "optional": false
+        },
+        {
+          "visitId": "day-2-v8",
+          "placeId": "okamoto",
+          "time": "16:00–16:45",
+          "note": "回店归还；提前留缓冲。",
+          "optional": false
+        },
+        {
+          "visitId": "day-2-v9",
+          "placeId": "yasaka",
+          "time": "归还后 · 可选",
+          "note": "换回便鞋再逛；疲惫时直接晚餐。",
+          "optional": true
+        }
+      ],
+      "collage": [
+        "kiyomizu",
+        "sannenzaka",
+        "pagoda"
+      ],
+      "foodChoices": [
+        "tea"
+      ],
+      "culture": "示例行程仅供界面演示，出行前请重新核查地点与交通。",
+      "weather": {
+        "status": "超出可靠逐日预报范围",
+        "note": "出发前再看；插画中的雪景只作艺术表达。"
+      },
+      "artwork": "assets/illustrated-maps/2030-01-04.webp",
+      "legs": [
+        {
+          "fromVisitId": "day-2-v1",
+          "toVisitId": "day-2-v2",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-2-v2",
+          "toVisitId": "day-2-v3",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-2-v3",
+          "toVisitId": "day-2-v4",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-2-v4",
+          "toVisitId": "day-2-v5",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-2-v5",
+          "toVisitId": "day-2-v6",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-2-v6",
+          "toVisitId": "day-2-v7",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-2-v7",
+          "toVisitId": "day-2-v8",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-2-v8",
+          "toVisitId": "day-2-v9",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        }
+      ],
+      "hotspots": [
+        {
+          "visitId": "day-2-v1",
+          "rect": [
+            5,
+            13,
+            44,
+            23
+          ]
+        },
+        {
+          "visitId": "day-2-v2",
+          "rect": [
+            52,
+            13,
+            46,
+            23
+          ]
+        },
+        {
+          "visitId": "day-2-v4",
+          "rect": [
+            53,
+            38,
+            45,
+            23
+          ]
+        },
+        {
+          "visitId": "day-2-v6",
+          "rect": [
+            5,
+            38,
+            44,
+            23
+          ]
+        },
+        {
+          "visitId": "day-2-v7",
+          "rect": [
+            5,
+            64,
+            44,
+            24
+          ]
+        },
+        {
+          "visitId": "day-2-v9",
+          "rect": [
+            53,
+            64,
+            45,
+            24
+          ]
+        }
+      ],
+      "lodgingPlaceId": "monterey"
+    },
+    {
+      "id": "day-3",
+      "date": "2030-01-05",
+      "title": "鸟居 · 市井与鸭川",
+      "english": "KYOTO / LITTLE DISCOVERIES",
+      "note": "让好奇心，带我们拐进下一条街。",
+      "walkingEstimate": {
+        "range": "12,000–17,000",
+        "label": "规划估算 · 两人各自",
+        "method": "按步行停留密度粗估，非导航里程计算；酒店落定后重算"
+      },
+      "hotel": "京都 · 下段鸟居为主",
+      "visits": [
+        {
+          "visitId": "day-3-v1",
+          "placeId": "inari",
+          "time": "08:30–10:30",
+          "note": "不默认登顶；正月人流预留缓冲。",
+          "optional": false
+        },
+        {
+          "visitId": "day-3-v2",
+          "placeId": "nishiki",
+          "time": "11:30–13:00",
+          "note": "含转车缓冲，午餐小吃。",
+          "optional": false
+        },
+        {
+          "visitId": "day-3-v3",
+          "placeId": "teramachi",
+          "time": "13:00–15:00",
+          "note": "寺町、新京极文具杂货。",
+          "optional": false
+        },
+        {
+          "visitId": "day-3-v4",
+          "placeId": "kyoto-cafe",
+          "time": "15:00–16:00",
+          "note": "今天改在市中心选咖啡店休息。",
+          "optional": false
+        },
+        {
+          "visitId": "day-3-v5",
+          "placeId": "kamo",
+          "time": "16:00后",
+          "note": "四条河岸短走，雨天取消。",
+          "optional": false
+        },
+        {
+          "visitId": "day-3-v6",
+          "placeId": "pontocho",
+          "time": "晚餐后",
+          "note": "公共街区走一小段。",
+          "optional": false
+        }
+      ],
+      "collage": [
+        "inari",
+        "nishiki",
+        "teramachi"
+      ],
+      "foodChoices": [
+        "nishiki"
+      ],
+      "culture": "示例行程仅供界面演示，出行前请重新核查地点与交通。",
+      "weather": {
+        "status": "超出可靠逐日预报范围",
+        "note": "出发前再看；插画中的雪景只作艺术表达。"
+      },
+      "artwork": "assets/illustrated-maps/2030-01-05.webp",
+      "legs": [
+        {
+          "fromVisitId": "day-3-v1",
+          "toVisitId": "day-3-v2",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-3-v2",
+          "toVisitId": "day-3-v3",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-3-v3",
+          "toVisitId": "day-3-v4",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-3-v4",
+          "toVisitId": "day-3-v5",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-3-v5",
+          "toVisitId": "day-3-v6",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        }
+      ],
+      "hotspots": [
+        {
+          "visitId": "day-3-v1",
+          "rect": [
+            0,
+            56,
+            46,
+            37
+          ]
+        },
+        {
+          "visitId": "day-3-v2",
+          "rect": [
+            0,
+            33,
+            46,
+            23
+          ]
+        },
+        {
+          "visitId": "day-3-v3",
+          "rect": [
+            4,
+            14,
+            45,
+            18
+          ]
+        },
+        {
+          "visitId": "day-3-v5",
+          "rect": [
+            55,
+            9,
+            43,
+            21
+          ]
+        },
+        {
+          "visitId": "day-3-v6",
+          "rect": [
+            55,
+            32,
+            43,
+            23
+          ]
+        }
+      ],
+      "lodgingPlaceId": "monterey"
+    },
+    {
+      "id": "day-4",
+      "date": "2030-01-06",
+      "title": "有马 · 温泉小镇",
+      "english": "ARIMA / A WARM PAUSE",
+      "note": "把行李放下，也把着急放下。",
+      "walkingEstimate": {
+        "range": "5,000–8,000",
+        "label": "规划估算 · 两人各自",
+        "method": "按步行停留密度粗估，非导航里程计算；酒店落定后重算"
+      },
+      "hotel": "有马私汤住宿候选 · 2000元上限",
+      "visits": [
+        {
+          "visitId": "day-4-v1",
+          "placeId": "kyoto-station",
+          "time": "早餐后",
+          "note": "退房、移动，不再加跨城景点。",
+          "optional": false
+        },
+        {
+          "visitId": "day-4-v2",
+          "placeId": "arima",
+          "time": "午间",
+          "note": "寄存行李服务需确认；小镇午餐。",
+          "optional": false
+        },
+        {
+          "visitId": "day-4-v3",
+          "placeId": "taiko",
+          "time": "13:00",
+          "note": "从桥边开始散步。",
+          "optional": false
+        },
+        {
+          "visitId": "day-4-v4",
+          "placeId": "yumoto",
+          "time": "13:30",
+          "note": "汤本坂小店与温泉馒头。",
+          "optional": false
+        },
+        {
+          "visitId": "day-4-v5",
+          "placeId": "onsenji",
+          "time": "14:15",
+          "note": "小镇寺院；坡路按体力取舍。",
+          "optional": false
+        },
+        {
+          "visitId": "day-4-v6",
+          "placeId": "koki",
+          "time": "约15:00",
+          "note": "按旅馆入住规则；私汤时段待确认。",
+          "optional": false
+        },
+        {
+          "visitId": "day-4-v7",
+          "placeId": "arima-dinner",
+          "time": "晚餐",
+          "note": "不默认包含餐食，提前问营业。",
+          "optional": false
+        }
+      ],
+      "collage": [
+        "arima"
+      ],
+      "foodChoices": [
+        "arima-dinner"
+      ],
+      "culture": "示例行程仅供界面演示，出行前请重新核查地点与交通。",
+      "weather": {
+        "status": "超出可靠逐日预报范围",
+        "note": "出发前再看；插画中的雪景只作艺术表达。"
+      },
+      "artwork": "assets/illustrated-maps/2030-01-06.webp",
+      "legs": [
+        {
+          "fromVisitId": "day-4-v1",
+          "toVisitId": "day-4-v2",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-4-v2",
+          "toVisitId": "day-4-v3",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-4-v3",
+          "toVisitId": "day-4-v4",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-4-v4",
+          "toVisitId": "day-4-v5",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-4-v5",
+          "toVisitId": "day-4-v6",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-4-v6",
+          "toVisitId": "day-4-v7",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        }
+      ],
+      "hotspots": [
+        {
+          "visitId": "day-4-v3",
+          "rect": [
+            0,
+            13,
+            47,
+            28
+          ]
+        },
+        {
+          "visitId": "day-4-v4",
+          "rect": [
+            50,
+            12,
+            49,
+            25
+          ]
+        },
+        {
+          "visitId": "day-4-v5",
+          "rect": [
+            52,
+            39,
+            47,
+            25
+          ]
+        },
+        {
+          "visitId": "day-4-v6",
+          "rect": [
+            0,
+            60,
+            47,
+            31
+          ]
+        },
+        {
+          "visitId": "day-4-v7",
+          "rect": [
+            49,
+            67,
+            50,
+            24
+          ]
+        }
+      ],
+      "lodgingPlaceId": "koki"
+    },
+    {
+      "id": "day-5",
+      "date": "2030-01-07",
+      "title": "中崎町 · 梅田夜色",
+      "english": "OSAKA / VINTAGE AFTERNOON",
+      "note": "旧衣服、小咖啡馆，和新的小发现。",
+      "walkingEstimate": {
+        "range": "8,000–12,000",
+        "label": "规划估算 · 两人各自",
+        "method": "按步行停留密度粗估，非导航里程计算；酒店落定后重算"
+      },
+      "hotel": "大阪酒店候选 · 梅田区域",
+      "visits": [
+        {
+          "visitId": "day-5-v1",
+          "placeId": "koki",
+          "time": "早餐后",
+          "note": "慢起床，按旅馆规定退房。",
+          "optional": false
+        },
+        {
+          "visitId": "day-5-v2",
+          "placeId": "umeda",
+          "time": "午间",
+          "note": "移动到大阪，寄存行李与午餐。",
+          "optional": false
+        },
+        {
+          "visitId": "day-5-v3",
+          "placeId": "nakazaki",
+          "time": "13:30–15:30",
+          "note": "按实际开门的小店逛古着杂货。",
+          "optional": false
+        },
+        {
+          "visitId": "day-5-v4",
+          "placeId": "cafe",
+          "time": "15:30–16:30",
+          "note": "坐下喝咖啡。",
+          "optional": false
+        },
+        {
+          "visitId": "day-5-v5",
+          "placeId": "umeda",
+          "time": "傍晚",
+          "note": "百货或地下街择一；观景台仅可选。",
+          "optional": false
+        },
+        {
+          "visitId": "day-5-v6",
+          "placeId": "respire",
+          "time": "晚餐后",
+          "note": "返回候选酒店休息。",
+          "optional": false
+        }
+      ],
+      "collage": [
+        "umeda",
+        "nakazaki"
+      ],
+      "foodChoices": [
+        "cafe"
+      ],
+      "culture": "示例行程仅供界面演示，出行前请重新核查地点与交通。",
+      "weather": {
+        "status": "超出可靠逐日预报范围",
+        "note": "出发前再看；插画中的雪景只作艺术表达。"
+      },
+      "artwork": "assets/illustrated-maps/2030-01-07.webp",
+      "legs": [
+        {
+          "fromVisitId": "day-5-v1",
+          "toVisitId": "day-5-v2",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-5-v2",
+          "toVisitId": "day-5-v3",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-5-v3",
+          "toVisitId": "day-5-v4",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-5-v4",
+          "toVisitId": "day-5-v5",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-5-v5",
+          "toVisitId": "day-5-v6",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        }
+      ],
+      "hotspots": [
+        {
+          "visitId": "day-5-v1",
+          "rect": [
+            0,
+            7,
+            45,
+            20
+          ]
+        },
+        {
+          "visitId": "day-5-v2",
+          "rect": [
+            0,
+            34,
+            46,
+            27
+          ]
+        },
+        {
+          "visitId": "day-5-v3",
+          "rect": [
+            51,
+            39,
+            48,
+            26
+          ]
+        },
+        {
+          "visitId": "day-5-v4",
+          "rect": [
+            49,
+            68,
+            50,
+            24
+          ]
+        },
+        {
+          "visitId": "day-5-v5",
+          "rect": [
+            0,
+            68,
+            46,
+            24
+          ]
+        }
+      ],
+      "lodgingPlaceId": "respire"
+    },
+    {
+      "id": "day-6",
+      "date": "2030-01-08",
+      "title": "美国村 · 道顿堀",
+      "english": "OSAKA / TRY IT ON",
+      "note": "给试衣留足时间，给晚餐留个胃。",
+      "walkingEstimate": {
+        "range": "12,000–17,000",
+        "label": "规划估算 · 两人各自",
+        "method": "按步行停留密度粗估，非导航里程计算；酒店落定后重算"
+      },
+      "hotel": "大阪 · 古着主日",
+      "visits": [
+        {
+          "visitId": "day-6-v1",
+          "placeId": "loweco",
+          "time": "约11:00",
+          "note": "先看日常穿搭；正月营业待核。",
+          "optional": false
+        },
+        {
+          "visitId": "day-6-v2",
+          "placeId": "jam",
+          "time": "接着",
+          "note": "同区域继续试衣，别急着赶场。",
+          "optional": false
+        },
+        {
+          "visitId": "day-6-v3",
+          "placeId": "horie",
+          "time": "午餐后 · 可选",
+          "note": "橘子街逛店与咖啡；可整段跳过。",
+          "optional": true
+        },
+        {
+          "visitId": "day-6-v4",
+          "placeId": "shinsaibashi",
+          "time": "约16:00",
+          "note": "购物补逛。",
+          "optional": false
+        },
+        {
+          "visitId": "day-6-v5",
+          "placeId": "dotonbori",
+          "time": "傍晚",
+          "note": "合照与灯光。",
+          "optional": false
+        },
+        {
+          "visitId": "day-6-v6",
+          "placeId": "mizuno",
+          "time": "晚餐",
+          "note": "大阪烧候选；排队太久换店。",
+          "optional": false
+        },
+        {
+          "visitId": "day-6-v7",
+          "placeId": "hozenji",
+          "time": "饭后",
+          "note": "小巷散步后回酒店。",
+          "optional": false
+        }
+      ],
+      "collage": [
+        "america",
+        "dotonbori",
+        "hozenji"
+      ],
+      "foodChoices": [
+        "mizuno",
+        "chibo"
+      ],
+      "culture": "示例行程仅供界面演示，出行前请重新核查地点与交通。",
+      "weather": {
+        "status": "超出可靠逐日预报范围",
+        "note": "出发前再看；插画中的雪景只作艺术表达。"
+      },
+      "artwork": "assets/illustrated-maps/2030-01-08.webp",
+      "legs": [
+        {
+          "fromVisitId": "day-6-v1",
+          "toVisitId": "day-6-v2",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-6-v2",
+          "toVisitId": "day-6-v3",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-6-v3",
+          "toVisitId": "day-6-v4",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-6-v4",
+          "toVisitId": "day-6-v5",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-6-v5",
+          "toVisitId": "day-6-v6",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-6-v6",
+          "toVisitId": "day-6-v7",
+          "mode": "walking",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        }
+      ],
+      "hotspots": [
+        {
+          "visitId": "day-6-v1",
+          "rect": [
+            0,
+            9,
+            24,
+            26
+          ]
+        },
+        {
+          "visitId": "day-6-v3",
+          "rect": [
+            0,
+            38,
+            44,
+            25
+          ]
+        },
+        {
+          "visitId": "day-6-v4",
+          "rect": [
+            57,
+            9,
+            42,
+            26
+          ]
+        },
+        {
+          "visitId": "day-6-v5",
+          "rect": [
+            58,
+            36,
+            41,
+            27
+          ]
+        },
+        {
+          "visitId": "day-6-v6",
+          "rect": [
+            0,
+            72,
+            49,
+            19
+          ]
+        },
+        {
+          "visitId": "day-6-v7",
+          "rect": [
+            55,
+            70,
+            44,
+            24
+          ]
+        },
+        {
+          "visitId": "day-6-v2",
+          "rect": [
+            24,
+            9,
+            23,
+            26
+          ]
+        }
+      ],
+      "lodgingPlaceId": "respire"
+    },
+    {
+      "id": "day-7",
+      "date": "2030-01-09",
+      "title": "难波 · 机场前夜",
+      "english": "OSAKA / ONE LAST LOOK",
+      "note": "最后一袋手信，装好就慢慢回家。",
+      "walkingEstimate": {
+        "range": "7,000–11,000",
+        "label": "规划估算 · 两人各自",
+        "method": "按步行停留密度粗估，非导航里程计算；酒店落定后重算"
+      },
+      "hotel": "机场前夜住宿候选",
+      "visits": [
+        {
+          "visitId": "day-7-v1",
+          "placeId": "respire",
+          "time": "退房后",
+          "note": "确认行李可寄存及最晚取件时间。",
+          "optional": false
+        },
+        {
+          "visitId": "day-7-v2",
+          "placeId": "kuromon",
+          "time": "上午",
+          "note": "小吃或正餐，先看标价。",
+          "optional": false
+        },
+        {
+          "visitId": "day-7-v3",
+          "placeId": "doguya",
+          "time": "午间",
+          "note": "餐具与小手信。",
+          "optional": false
+        },
+        {
+          "visitId": "day-7-v4",
+          "placeId": "namba",
+          "time": "下午",
+          "note": "补购、午餐后取行李。",
+          "optional": false
+        },
+        {
+          "visitId": "day-7-v5",
+          "placeId": "nikko",
+          "time": "约15:00–16:00",
+          "note": "前往机场区域，按实际酒店调整。",
+          "optional": false
+        },
+        {
+          "visitId": "day-7-v6",
+          "placeId": "nikko",
+          "time": "晚间",
+          "note": "晚餐与整理行李，早点休息。",
+          "optional": false
+        }
+      ],
+      "collage": [
+        "kuromon",
+        "dotonbori",
+        "kix"
+      ],
+      "foodChoices": [
+        "kuromon"
+      ],
+      "culture": "示例行程仅供界面演示，出行前请重新核查地点与交通。",
+      "weather": {
+        "status": "超出可靠逐日预报范围",
+        "note": "出发前再看；插画中的雪景只作艺术表达。"
+      },
+      "artwork": "assets/illustrated-maps/2030-01-09.webp",
+      "legs": [
+        {
+          "fromVisitId": "day-7-v1",
+          "toVisitId": "day-7-v2",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-7-v2",
+          "toVisitId": "day-7-v3",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-7-v3",
+          "toVisitId": "day-7-v4",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        },
+        {
+          "fromVisitId": "day-7-v4",
+          "toVisitId": "day-7-v5",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        }
+      ],
+      "hotspots": [
+        {
+          "visitId": "day-7-v2",
+          "rect": [
+            0,
+            18,
+            48,
+            24
+          ]
+        },
+        {
+          "visitId": "day-7-v3",
+          "rect": [
+            53,
+            19,
+            46,
+            25
+          ]
+        },
+        {
+          "visitId": "day-7-v4",
+          "rect": [
+            0,
+            44,
+            47,
+            22
+          ]
+        },
+        {
+          "visitId": "day-7-v5",
+          "rect": [
+            47,
+            67,
+            52,
+            23
+          ]
+        }
+      ],
+      "lodgingPlaceId": "nikko"
+    },
+    {
+      "id": "day-8",
+      "date": "2030-01-10",
+      "title": "关西机场 · 返程",
+      "english": "KIX / HOMEWARD",
+      "note": "照片慢慢整理，回忆可以慢慢讲。",
+      "walkingEstimate": {
+        "range": "2,000–4,000",
+        "label": "规划估算 · 两人各自",
+        "method": "按步行停留密度粗估，非导航里程计算；酒店落定后重算"
+      },
+      "hotel": "10:00起飞 · 日本时间",
+      "visits": [
+        {
+          "visitId": "day-8-v1",
+          "placeId": "nikko",
+          "time": "示例时段",
+          "note": "仅示意机场与住宿衔接，实际时间由新旅行资料决定。",
+          "optional": false
+        },
+        {
+          "visitId": "day-8-v2",
+          "placeId": "kix",
+          "time": "示例时段",
+          "note": "仅示意机场与住宿衔接，实际时间由新旅行资料决定。",
+          "optional": false
+        },
+        {
+          "visitId": "day-8-v3",
+          "placeId": "kix",
+          "time": "示例时段",
+          "note": "仅示意机场与住宿衔接，实际时间由新旅行资料决定。",
+          "optional": false
+        }
+      ],
+      "collage": [
+        "kix"
+      ],
+      "foodChoices": [],
+      "culture": "示例行程仅供界面演示，出行前请重新核查地点与交通。",
+      "weather": {
+        "status": "超出可靠逐日预报范围",
+        "note": "出发前再看；插画中的雪景只作艺术表达。"
+      },
+      "artwork": "assets/illustrated-maps/demo-8.svg",
+      "legs": [
+        {
+          "fromVisitId": "day-8-v1",
+          "toVisitId": "day-8-v2",
+          "mode": "transit",
+          "verifiedRoute": null,
+          "status": "待查询；线路图仅顺序示意"
+        }
+      ],
+      "hotspots": [],
+      "lodgingPlaceId": "nikko"
+    }
+  ],
+  "dataRevision": 2,
+  "characters": {
+    "asset": "assets/characters/pixel-companions.webp",
+    "names": [
+      "小栗",
+      "小麦"
+    ],
+    "note": "原创旅伴昵称，不代表真实外貌或身份。"
+  }
+}

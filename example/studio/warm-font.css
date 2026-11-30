@@ -1,0 +1,40 @@
+/* Paste into the site-root CSS or an inline style block.
+ * Font paths below are relative to the deployed site root.
+ * WinterJournalHand: OFL-1.1; see assets/fonts/winter-journal-hand-OFL.txt.
+ * Derived from Yozai Medium; renamed subset, not the original font family.
+ */
+@font-face {
+  font-family: 'WinterJournalHand';
+  src: url('assets/fonts/winter-journal-hand.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Existing local English handwritten font; retain its bundled license. */
+@font-face {
+  font-family: 'Caveat';
+  /* Existing file has a .woff2 name but a verified TrueType signature. */
+  src: url('assets/fonts/journal-script-0.woff2') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-journal-title: 'WinterJournalHand', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-journal-english: 'Caveat', 'WinterJournalHand', cursive;
+}
+
+/* Opt-in classes: keep paragraphs and small UI text in a readable body font. */
+.journal-hand {
+  font-family: var(--font-journal-title);
+  font-weight: 500;
+  font-synthesis: none;
+}
+
+.journal-script {
+  font-family: var(--font-journal-english);
+  font-weight: 400;
+  font-synthesis: none;
+}

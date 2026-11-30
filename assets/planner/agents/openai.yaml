@@ -1,0 +1,4 @@
+interface:
+  display_name: "从零旅行规划"
+  short_description: "从日期和偏好出发比较酒店、美食与景点，生成有来源链接的完整旅行规划"
+  default_prompt: "用 $travel-planner 帮我从出行日期开始规划旅行，比较酒店和美食，并保存每个地点的网址。"

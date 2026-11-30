@@ -1,0 +1,39 @@
+{
+  "catalogVersion": 1,
+  "checkedAt": "2026-11-29",
+  "scope": "Discovery seeds only; verify specific pages when used",
+  "destinations": [
+    {
+      "countryCode": "JP",
+      "nameZh": "日本",
+      "currencyCode": "JPY",
+      "phraseLanguage": "ja",
+      "openGuide": "https://en.wikivoyage.org/wiki/Japan",
+      "officialTourism": "https://www.japan.travel/en/"
+    },
+    {
+      "countryCode": "KR",
+      "nameZh": "韩国",
+      "currencyCode": "KRW",
+      "phraseLanguage": "ko",
+      "openGuide": "https://en.wikivoyage.org/wiki/South_Korea",
+      "officialTourism": "https://english.visitkorea.or.kr/"
+    },
+    {
+      "countryCode": "SG",
+      "nameZh": "新加坡",
+      "currencyCode": "SGD",
+      "phraseLanguage": "en",
+      "openGuide": "https://en.wikivoyage.org/wiki/Singapore",
+      "officialTourism": "https://www.visitsingapore.com/"
+    },
+    {
+      "countryCode": "TH",
+      "nameZh": "泰国",
+      "currencyCode": "THB",
+      "phraseLanguage": "th",
+      "openGuide": "https://en.wikivoyage.org/wiki/Thailand",
+      "officialTourism": "https://www.tourismthailand.org/"
+    }
+  ]
+}
