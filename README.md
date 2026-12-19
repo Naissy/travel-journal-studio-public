@@ -1,254 +1,73 @@
-<div align="center">
+# Travel Journal Studio · AI trip planning and interactive travel journals
 
-# ✿ Travel Journal Studio
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Español](README.es.md)
 
-### 把想去的地方，装进一本小手帐。
+**Travel Journal Studio** is an open-source skill for Codex and other AI assistants that support local skills. Turn a trip idea, itinerary or travel PDF into an illustrated travel journal website for desktop and mobile.
 
-**旅行规划 · 插画地图 · 像素旅伴 · 随身小册**
+Open a two-page spread at home. On the train, tap today's map to see the next stop, the lunch options nearby and the rest of the day.
 
-从「我们想出去玩」开始，一起写到出发前的最后一页。
+[Install the skill in Codex](#install) · [Try the demo locally with Python 3](#demo) · [FAQ](#faq)
 
-[📖 翻开手帐](#preview) · [🎒 开始使用](#start) · [🧸 认识旅伴](#companions) · [🧰 维护小抽屉](#maintenance)
+## Preview the eight-day Kansai itinerary
 
-</div>
+![Kyoto journal spread with an illustrated route and date tabs](docs/screenshots/kansai-desktop.webp)
 
-> 🏷️ **这是什么？** 这是供 AI 助手使用的开源 Skill，附带真实网站基准与制作流程。安装后在对话中使用，由助手研究、适配并制作网站；它不是独立 App，也不是任意行程的一键生成器。
+The screenshots show a fictional trip through Japan’s Kansai region from January 3 to 10, 2030. The sample site is in Chinese. Select a date to explore the timeline, food suggestions and estimated steps. Tap a place for details or switch to the street map.
 
----
+<img src="docs/screenshots/kansai-mobile.webp" width="320" alt="Osaka day view with a tappable map and date navigation" />
 
-<a id="preview"></a>
-## 📖 扉页 · 成品长什么样？
+<a id="install"></a>
+## Install the skill in Codex
 
-**电脑上，翻开两页；手机里，带走一天。**
-
-![电脑双页手帐：京都插画拼贴、每日插画路线与彩色日期标签](docs/screenshots/kansai-desktop.webp)
-
-<div align="center">
-<img src="docs/screenshots/kansai-mobile.webp" width="330" alt="手机手帐：大阪插画地图、美食与地点入口、底部日期切换" />
-
-<sub>米白点阵纸 · 胶带拼贴 · 手绘路线 · 每天一张小风景</sub>
-</div>
-
-截图来自公开虚构示例的真实本地预览，本轮重新截取于 **2026-11-30**；行程为 2030 年 1 月 3–10 日的虚构示例，不对应实际旅客或预订。截图不能点击，实际网页支持日期切换、地点卡片和地图视图切换。
-
-| 这本演示手帐已经有 | 新增到 Skill 的制作规则 |
-| --- | --- |
-| 电脑双页、手机日期导航 | 主动询问每日出门与回酒店时间 |
-| 每日插画、插画拼贴、地点热点卡片 | 可选 8 题旅伴小测、个人／团队介绍与五边形 |
-| 时间轴、美食、步数估算、随身小册 | 按目的地研究多国指南与配置货币换算 |
-| 插画／地点地图／分段路线入口 | 默认图片压缩、按需加载与缓存检查 |
-
-**右栏是执行要求，不代表演示站已全部实现。** 本轮截图包含已加入的原创旅伴入口；每个新站都需要单独制作、检查和交付。
-
-<a id="daily-demo"></a>
-## 🗺 应用里的真实地图
-
-切到「地点地图」，就能在真实地理底图上查看酒店、景点和逛店的位置。下面是应用实际运行时的截图，不是手绘路线图。
-
-![应用真实地点地图：OpenStreetMap 地理底图、酒店及景点标记、地图缩放按钮](docs/screenshots/gps-map.webp)
-
-当前演示使用 **Leaflet / OpenStreetMap**，支持缩放和地点查看；图中虚线只是游览顺序，未提供实时 GPS 定位或公共交通导航。尚未核定的地点会在界面中说明。
-
-## 📒 应用里的随身小册
-
-搜索交通、礼仪、温泉和常用日语，也可以打开日元／人民币换算。
-
-<div align="center">
-<img src="docs/screenshots/pocket-guide.webp" width="650" alt="应用随身小册：分类搜索与日元人民币汇率计算器" />
-</div>
-
-截图中的汇率保留实际公布日期，仅演示当时界面。所有截图均使用压缩 WebP；这里只展示代表性功能，不逐日展开旅行内容。
-
-<a id="start"></a>
-## 🚀 先运行公开示例
-
-```bash
-python3 example/studio/build.py
-python3 -m http.server 8000 --directory example/site
-```
-
-打开 http://localhost:8000 。地图底图和汇率需要联网，其余本地页面可直接阅读。小册为待填充的演示结构，不是完整实用攻略。抵离两天采用不含航班信息的简洁路线示意，其余六天保留生成插画。
-
-## 🎒 第一页 · 把 Skill 放进背包
-
-需要能使用本地 Skill 的客户端，Python 3（运行示例时使用）。以 Codex 为例，首次安装：
+For a first install, use Git and restart your client. If the folder exists, check local changes before updating.
 
 ```bash
 git clone https://github.com/Naissy/travel-journal-studio-public.git ~/.codex/skills/travel-journal-studio
 ```
 
-如果目录已经存在，先保留本地改动，不要覆盖或重复克隆。更新方法见下方「维护小抽屉」。安装后重新打开客户端，在对话中调用 `$travel-journal-studio`。
+### Plan a trip from a PDF or a rough idea
 
-### ✉️ 复制这句话，就能开始
+> $travel-journal-studio Build a mobile-friendly travel journal for Kyoto and Osaka, April 5–9, 2027, for two friends. We like gardens and small cafés. Keep the reservations in my attached itinerary fixed. Flag conflicts and show one day with an illustrated map and clickable place cards before building the rest.
 
-```text
-用 $travel-journal-studio 帮我制作旅行手帐。
-目的地：[国家／城市]，日期：[含年份的起止日期]，同行：[人数／关系]。
-我们喜欢：[兴趣]，预算：[币种、每人或每间每晚]。
-已订好的内容：[没有也可以]。
-请主动推荐并推进，包含每日地图、插画和可点击地点卡片，
-成品沿用基准网站的温馨手帐风格，适配电脑和手机。
-```
+<a id="demo"></a>
+## Try the demo locally with Python 3
 
-还没想好细节？直接说「目的地还没定，帮我推荐」。助手应先整理已知信息，只问影响下一步的缺项；不能把“没决定”写成“已预订”。
-
-<details>
-<summary>🗂 已有攻略、PDF 或预约？这样开场</summary>
-
-```text
-用 $travel-journal-studio，按我附上的攻略制作旅行手帐。
-先提取已订酒店、交通和预约，把候选与已订分清楚。
-保留确定的安排，补齐路线、美食备选、插画和地点卡片，
-有冲突先指出，其他能做的部分直接继续。
-```
-
-只想做攻略时，明确说「这次只做攻略，先不制作网站」。
-
-</details>
-
-## 🗺 第二页 · 我们会怎样一起完成？
-
-| 翻到哪一页 | 你提供什么 | 助手接着做什么 |
-| --- | --- | --- |
-| **01 · 想去哪里** | 日期、同行、预算、兴趣；知道多少说多少 | 整理需求，推荐路线方向，补查资料 |
-| **02 · 怎样玩舒服** | 必去地点、已订安排、时间和体力偏好 | 比较住宿与交通，串联每日区域，安排餐食与休息 |
-| **03 · 写进手帐** | 已有风格参考或想保留的内容 | 先做一天完整样张：时间轴 → 地图 → 插画 → 点击卡片 |
-| **04 · 认识旅伴** | 可选人物外观、昵称与性格 | 统一人物设定，制作个人或团队介绍 |
-| **05 · 装好背包** | 只需补充尚未确定的个人信息 | 完成其余日期、随身册、素材优化和页面检查 |
-| **06 · 分享旅行** | 发布位置和访问范围（需要发布时） | 准备可部署文件；获得目标发布授权后上线 |
-
-> 🕘 **每天几点开始？** 会主动问一次。未回答时，按目的地当地时间 **09:00 开始、20:00 已回到酒店**；晚餐和返程交通算在其中。航班、预约和抵离当天单独处理。
-
-不需要每一步都说“继续”。缺少的信息会保留为待确认，其他已经授权的工作继续推进。
-
-<a id="companions"></a>
-## 🧸 第三页 · 给旅伴留一个位置
-
-你可以选择 **按外貌定制 / 原创像素形象 / 这次不加人物**。不要求提供照片，也不会自动沿用旧旅行的人物。
-
-选了像素小人，就要有对应的**个人名片**；多人加上**旅伴小队介绍**。像素人物可以住在水彩手帐里，不会把整个网站变成像素游戏界面。
-
-### 🍡 可选的 8 题小测
-
-可以直接介绍自己，也可以做轻测试。已有答案不用重填，MBTI 不知道也没关系。
-
-| 题目 | 想了解的小事 |
-| --- | --- |
-| 1 | 手帐里怎么称呼你？ |
-| 2 | 性格关键词或已知 MBTI？可跳过。 |
-| 3 | 随性出发，还是提前规划？ |
-| 4 | 熟悉稳妥，还是探索新地方？ |
-| 5 | 慢慢逛、多休息，还是喜欢长时间走走？ |
-| 6 | 安静体验，还是主动交流？ |
-| 7 | 享受当下，还是拍照、写字记录？ |
-| 8 | 这次最期待哪些体验？最多三项。 |
-
-第 3–7 题按 **1–5 分**表达偏好，组成「旅行风格五边形」：**规划 · 探索 · 走动 · 互动 · 记录**。它是趣味偏好展示，不是能力排名，也不能推算 MBTI 或身体状况；缺项留空。
-
-完整规则见 [旅伴介绍与小测](references/traveler-profiles.md)。
-
-## 📒 第四页 · 口袋里装什么？
-
-目的地明确后，默认研究当地资料，为小册准备 **交通、付款购物、饮食、礼仪、常用语、行前准备与应急信息**。优先官方资料和开放许可攻略，每条保留来源与核查日期。
-
-首批来源目录涵盖 **日本 / 韩国 / 新加坡 / 泰国**；其他目的地继续查找当地官方来源，而不是换个标题后照搬日本指南。多国行程要求按当前日期切换，也允许手动切换。
-
-**零钱也照顾好：** 配置当地货币与参考币的双向换算，显示汇率日期；获取失败时标明缓存或不可用。汇率是参考值，不是银行成交报价；静态网页不会被描述成关闭后仍能每日后台更新。
-
-详见 [目的地随身小册](references/destination-pocket.md)。
-
-## 🪄 第五页 · 好看，也要轻快
-
-制作与更新默认执行，不需要额外提醒：
-
-- **图片轻一点：** 保留原图，生成适合卡片、正文与放大的压缩版本。
-- **今天先打开：** 优先加载当天页面，其他日期、大图和地理地图按需加载。
-- **翻页稳一点：** 固定图片尺寸，检查字体跳动与旧版闪屏。
-- **细节不丢掉：** 插画小字要清晰，点击热点不能因裁切错位。
-
-交付时报告真实检查结果。文件变小不等于已验证线上更快，本地通过也不等于大陆网络一定可用。详见 [加载优化清单](references/loading-performance.md)。
-
-## 🎁 第六页 · 收到手帐时检查这些
-
-- [ ] 电脑左右两页，手机当天阅读与日期切换正常。
-- [ ] 每一天都有日程、路线、美食与可点击地点卡片。
-- [ ] 预约、候选、待确认分得清，没有虚构营业时间或房价。
-- [ ] 插画路线示意与真实交通导航区分清楚。
-- [ ] 像素人物如已选择，有人物介绍；未提供的性格没有被编造。
-- [ ] 随身小册属于本次目的地，汇率有日期与错误状态。
-- [ ] 图片、热点、卡片关闭、地图切换与手机加载都经过检查。
-- [ ] 收到攻略、可编辑源文件、素材记录、构建结果和未完成事项。
-
-**手帐制作完成 ≠ 酒店机票已经订好。** 网站发布也是单独一步，不会自动覆盖旧旅行网站或沿用旧计费配置。
-
-<details>
-<summary>✏️ 后来想修改一处，怎么说？</summary>
-
-```text
-用 $travel-journal-studio 更新这本手帐：
-[日期] 的 [酒店／预约／地点] 改为 [新内容]。
-请同步受影响的时间轴、交通、地图热点和卡片；
-没有变化的插画和其他日期保留，完成后告诉我验证结果。
-```
-
-</details>
-
-<a id="maintenance"></a>
-## 🧰 附页 · 维护小抽屉
-
-<details>
-<summary>更新已安装的 Skill</summary>
-
-在本地安装目录先检查改动：
+Run these commands from the cloned repository root. They rebuild the included example. Start a conversation with the skill to create your own itinerary.
 
 ```bash
 cd ~/.codex/skills/travel-journal-studio
-git status
+python3 example/studio/build.py
+python3 -m http.server 8000 --directory example/site
 ```
 
-工作区干净时，可拉取兼容的最新版本：
+[http://localhost:8000](http://localhost:8000) · Open the local preview. Map tiles and fresh exchange rates require internet access. The pocket guide contains sample entries.
 
-```bash
-git pull --ff-only
-```
+## What can I customize?
 
-有本地修改或分支分歧时，先保存并处理差异，不强制覆盖。更新后重新打开客户端。
+- **Daily routes and pace** — Ask for a plan only, or a full website. Specify departure and return times. The default day runs from 09:00 to 20:00 local time, including dinner and the ride back. To revise one booking, ask the assistant to update the affected timeline, map pins and cards together.
+- **[Pixel companions](references/traveler-profiles.md)** — Choose an original avatar, a custom likeness or no character. An optional eight-question quiz turns your answers into a travel preference chart. Photos are optional.
+- **[Destination guide](references/destination-pocket.md)** — Request local transport, payment tips, etiquette and phrases with dated sources. The workflow covers multiple countries and currencies. Each new site needs its own research and checks.
 
-</details>
+## FAQ
 
-<details>
-<summary>校验与创建独立工作目录</summary>
+### Can I use the map for navigation?
 
-在 Skill 根目录运行：
+The demo uses Leaflet and OpenStreetMap. Dotted lines show visit order. Use a navigation app for live GPS or transit directions.
 
-```bash
-python3 scripts/check_package.py
-python3 scripts/bootstrap.py --output /absolute/path/to/new-journal
-```
+![Geographic map with hotel and sightseeing markers](docs/screenshots/gps-map.webp)
 
-目标目录必须尚不存在。解包不会自动安装依赖或部署；后续构建见 [维护说明](references/maintenance.md)。新行程必须替换基准中的旧日期、人物、地点和部署身份。
+### Can I use this outside Japan?
 
-</details>
+Yes. Ask for local sources and currencies for each destination. The sample JPY/CNY converter shows a dated reference rate.
 
-| 想找什么 | 放在哪里 |
-| --- | --- |
-| 助手入口 | [SKILL.md](SKILL.md) |
-| 从需求到交付的协作方式 | [客户流程](references/client-flow.md) |
-| 网页制作流程 | [完整工作流](references/workflow.md) |
-| 地点与行程数据约定 | [数据契约](references/data-contract.md) |
-| 成品检查 | [验收清单](references/parity.md) |
-| 升级后的情境检查 | [行为测试](references/behavior-tests.md) |
-| 独立攻略与校验工具 | `assets/planner/` |
-| 真实网站基准与校验记录 | `assets/site-baseline.zip` · `assets/baseline-manifest.json` |
+<img src="docs/screenshots/pocket-guide.webp" width="650" alt="Searchable Japan pocket guide and yen converter" />
 
-### 🏷️ 素材小标签
+### Does it book travel or publish my site?
 
-原创代码与文档采用 [MIT](LICENSE)。这是重新建立历史的干净公开仓库，不包含原私有基准或家庭人物。示例不含实景照片；插画与虚构人物为生成素材。字体、Leaflet、地图服务等许可见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+Bookings stay separate. The assistant prepares editable files and checks the pages. Publishing requires your approval. Remove private details from any itinerary you share publicly.
 
----
+## Developer resources and licensing
 
-<div align="center">
+[SKILL.md](SKILL.md) · [Workflow](references/workflow.md) · [Data contract](references/data-contract.md) · [Performance](references/loading-performance.md) · [Maintenance](references/maintenance.md) · [Contributing](CONTRIBUTING.md)
 
-**✿ 留一点空白，装下路上的小惊喜。**
-
-</div>
+Original code and documentation use the [MIT](LICENSE) license. Demo illustrations and fictional characters are generated. See the third-party notices for fonts and map services. [THIRD_PARTY.md](THIRD_PARTY.md)
